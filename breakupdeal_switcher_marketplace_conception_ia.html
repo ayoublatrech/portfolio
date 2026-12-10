@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BreakupDeal — Don't Just Cancel. Get Bribed to Switch.</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: '#0F172A',
+                        surface: '#FFFFFF',
+                        surfaceLight: '#F8FAFC',
+                        emeraldAccent: '#10B981',
+                        coralAccent: '#F43F5E',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        scan: {
+                            '0%, 100%': { top: '8%' },
+                            '50%': { top: '88%' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-6px)' },
+                        },
+                        fadeUpIn: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    },
+                    animation: {
+                        'marquee': 'marquee 32s linear infinite',
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'scan': 'scan 1.8s ease-in-out infinite',
+                        'float-slow': 'floatSlow 5s ease-in-out infinite',
+                        'fade-up': 'fadeUpIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+            background-image:
+                radial-gradient(at 0% 0%, rgba(254, 205, 211, 0.45) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(167, 243, 208, 0.48) 0px, transparent 50%),
+                radial-gradient(at 50% 45%, rgba(254, 243, 199, 0.42) 0px, transparent 55%),
+                radial-gradient(at 100% 100%, rgba(186, 230, 253, 0.42) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #0F172A;
+            overflow-x: hidden;
+            word-break: break-word;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.84);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 12px 32px -10px rgba(15, 23, 42, 0.07);
+        }
+        .glass-card-hover {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .glass-card-hover:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-5px);
+            box-shadow: 0 22px 44px -15px rgba(16, 185, 129, 0.18);
+        }
+        .hero-glow {
+            background: radial-gradient(circle at 18% 22%, rgba(244, 63, 94, 0.14), transparent 48%),
+                        radial-gradient(circle at 82% 28%, rgba(16, 185, 129, 0.16), transparent 48%),
+                        radial-gradient(circle at 50% 80%, rgba(251, 191, 36, 0.12), transparent 50%);
+            background-size: 140% 140%;
+            animation: glowDrift 12s ease-in-out infinite alternate;
+        }
+        @keyframes glowDrift {
+            0% { background-position: 0% 20%, 100% 25%, 50% 80%; }
+            100% { background-position: 15% 45%, 85% 10%, 45% 65%; }
+        }
+        .btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-shine::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 55%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+            transform: translateX(-140%) skewX(-18deg);
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .btn-shine:hover::after {
+            transform: translateX(250%) skewX(-18deg);
+        }
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .hero-glow, .btn-shine::after, .reveal-item {
+                animation: none !important;
+                transition: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-emerald-500/25 selection:text-emerald-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-20 md:bottom-5 right-4 left-4 sm:left-auto z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5 sm:gap-3 group shrink-0">
+                    <div class="relative flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-400 to-emerald-500 p-[2px] shadow-md shadow-emerald-500/15 group-hover:scale-105 transition-transform duration-200">
+                        <div class="flex items-center justify-center w-full h-full bg-white rounded-[14px]">
+                            <svg class="w-6 h-6" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="bdLogoGrad" x1="4" y1="4" x2="28" y2="28" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#F43F5E"/>
+                                        <stop offset="50%" stop-color="#F59E0B"/>
+                                        <stop offset="100%" stop-color="#10B981"/>
+                                    </linearGradient>
+                                </defs>
+                                <path d="M12 7H8C6.89543 7 6 7.89543 6 9V23C6 24.1046 6.89543 25 8 25H12" stroke="#F43F5E" stroke-width="2.6" stroke-linecap="round"/>
+                                <path d="M17.5 7L12.5 16.5H16.5L14.5 25L20.5 15H16.2L17.5 7Z" fill="url(#bdLogoGrad)"/>
+                                <path d="M20 7H24C25.1046 7 26 7.89543 26 9V23C26 24.1046 25.1046 25 24 25H20" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-tight text-slate-900">
+                            Breakup<span class="text-emerald-600">Deal</span>
+                        </span>
+                        <span data-i18n="brandTagline" class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mt-0.5 hidden sm:block">
+                            Switch &amp; Get Bribed
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav Links -->
+                <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+                    <a href="#switcher-engine" data-i18n="navEngine" class="hover:text-slate-900 transition">Switcher Engine</a>
+                    <a href="#project-blueprint" data-i18n="navBlueprint" class="text-emerald-700 hover:text-emerald-600 font-bold transition">Idea &amp; AI Blueprint</a>
+                    <a href="#how-it-works" data-i18n="navHow" class="hover:text-slate-900 transition">How It Works</a>
+                    <a href="#live-deals" data-i18n="navDeals" class="hover:text-slate-900 transition">Live Deals</a>
+                    <a href="#faq" data-i18n="navFaq" class="hover:text-slate-900 transition">FAQ</a>
+                </nav>
+
+                <!-- Action Buttons + Language Toggle -->
+                <div class="flex items-center gap-2 sm:gap-2.5">
+                    <!-- Prominent Language Switcher Pill -->
+                    <div class="inline-flex items-center p-1 rounded-xl bg-slate-100 border border-slate-200/90 shadow-inner" role="group" aria-label="Language switcher">
+                        <button type="button" id="lang-btn-en" onclick="setLanguage('en')" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-slate-900 shadow-sm">
+                            🇬🇧 EN
+                        </button>
+                        <button type="button" id="lang-btn-fr" onclick="setLanguage('fr')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-900">
+                            🇫🇷 FR
+                        </button>
+                    </div>
+
+                    <button onclick="openBrandModal()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:text-slate-900 border border-slate-200 hover:border-slate-300 bg-white hover:bg-slate-50 shadow-sm transition">
+                        <i data-lucide="building-2" class="w-4 h-4 text-emerald-600"></i>
+                        <span data-i18n="btnForBrands" class="hidden sm:inline">For Brands</span>
+                    </button>
+
+                    <a href="#switcher-engine" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-md shadow-emerald-500/20 transition transform active:scale-95">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i>
+                        <span data-i18n="btnGetOffers">Get Offers</span>
+                    </a>
+
+                    <button type="button" onclick="toggleMobileMenu()" aria-label="Toggle navigation menu" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 transition">
+                        <i id="mobile-menu-icon" data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Drawer -->
+        <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-200 bg-white/95 backdrop-blur-xl px-4 py-4 space-y-2 shadow-lg">
+            <a href="#switcher-engine" data-i18n="navEngine" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Switcher Engine</a>
+            <a href="#project-blueprint" data-i18n="navBlueprint" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-bold text-emerald-700 bg-emerald-50/70 hover:bg-emerald-50">Idea &amp; AI Blueprint (7 Criteria)</a>
+            <a href="#how-it-works" data-i18n="navHow" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">How It Works</a>
+            <a href="#live-deals" data-i18n="navDeals" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">Live Switcher Deals</a>
+            <a href="#faq" data-i18n="navFaq" onclick="closeMobileMenu()" class="block px-4 py-3 rounded-xl text-sm font-semibold text-slate-700 hover:bg-slate-100">FAQ</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative hero-glow pt-12 pb-20 sm:pt-20 sm:pb-28 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold mb-6 shadow-sm">
+                        <i data-lucide="flame" class="w-3.5 h-3.5 text-rose-500"></i>
+                        <span data-i18n="heroBadge">Turn Your Subscription Breakup Into Instant Cash Savings</span>
+                    </div>
+                    
+                    <h1 class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-slate-900 leading-[1.1] mb-6">
+                        <span data-i18n="heroTitleLine1">Don’t Just Cancel.</span> <br class="hidden sm:inline" />
+                        <span data-i18n="heroTitleLine2" class="text-transparent bg-clip-text bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-600">
+                            Get Bribed to Switch.
+                        </span>
+                    </h1>
+                    
+                    <p data-i18n="heroDesc" class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+                        Quitting your gym, SaaS tool, phone carrier, or cloud plan? Upload your cancellation proof and watch direct rivals compete with <strong class="text-slate-900">up to 60% off private "Welcome Switcher" deals</strong> in seconds.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-10">
+                        <a href="#switcher-engine" class="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-xl shadow-emerald-500/25 transition transform hover:-translate-y-0.5">
+                            <i data-lucide="sparkles" class="w-5 h-5"></i>
+                            <span data-i18n="heroPrimaryCta">Upload Cancellation &amp; Get Offers</span>
+                        </a>
+                        <button onclick="triggerQuickDemo()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 rounded-2xl font-bold text-base text-slate-800 bg-white hover:bg-slate-50 border border-slate-200 shadow-sm transition">
+                            <i data-lucide="play-circle" class="w-5 h-5 text-rose-500"></i>
+                            <span data-i18n="heroSecondaryCta">Try Instant Sample Receipt</span>
+                        </button>
+                    </div>
+
+                    <!-- Trust Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">$412</div>
+                            <div data-i18n="stat1Label" class="text-xs font-medium text-slate-500 mt-0.5">Avg. Annual Savings</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-emerald-600">&lt; 15s</div>
+                            <div data-i18n="stat2Label" class="text-xs font-medium text-slate-500 mt-0.5">Rival Bid Speed</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900">100%</div>
+                            <div data-i18n="stat3Label" class="text-xs font-medium text-slate-500 mt-0.5">Auto-Redacted Privacy</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Visual Preview Card -->
+                <div class="lg:col-span-5 animate-float-slow">
+                    <div class="glass-card rounded-3xl p-6 sm:p-7 relative shadow-xl border border-slate-200/90">
+                        <div class="flex items-center justify-between mb-5">
+                            <span data-i18n="previewHeader" class="text-xs font-bold uppercase tracking-wider text-slate-500">Live Switcher Auction Preview</span>
+                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                <span data-i18n="previewLiveBadge">3 Rivals Bidding</span>
+                            </span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rose-50/90 border border-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                            <div class="flex items-start sm:items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-600 font-bold shrink-0">
+                                    <i data-lucide="x-circle" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <div data-i18n="previewVerifiedBreakup" class="text-xs text-rose-600 font-semibold">Verified Breakup</div>
+                                    <div class="font-bold text-slate-900 text-sm sm:text-base leading-snug">Adobe Creative Cloud ($59.99/mo)</div>
+                                </div>
+                            </div>
+                            <span data-i18n="previewCanceledTag" class="px-2.5 py-1 rounded-lg bg-rose-500 text-white text-xs font-extrabold self-start sm:self-center shrink-0">CANCELED</span>
+                        </div>
+
+                        <div class="flex justify-center my-2">
+                            <div class="px-3.5 py-1.5 rounded-full bg-slate-100 border border-slate-200 text-[11px] font-bold text-slate-700 flex items-center gap-1.5 text-center">
+                                <i data-lucide="arrow-down" class="w-3.5 h-3.5 text-emerald-600 shrink-0"></i>
+                                <span data-i18n="previewArrowText">Direct Rivals Fighting to Win You</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-3 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/60 to-white border border-emerald-300 shadow-sm">
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span data-i18n="previewTopBribe" class="inline-block px-2.5 py-1 bg-emerald-600 text-white text-[10px] font-extrabold uppercase rounded-lg">
+                                    Top Bribe
+                                </span>
+                                <span data-i18n="previewSaveAmount" class="text-xs font-extrabold text-emerald-700">Save $432/yr</span>
+                            </div>
+                            <div class="flex items-start sm:items-center gap-3 mb-2">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-600 flex items-center justify-center text-white font-extrabold text-lg shrink-0 shadow-sm">
+                                    A
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-slate-900 leading-snug">Affinity Studio + Canva Pro</div>
+                                    <div data-i18n="previewOfferDetail" class="text-xs text-emerald-700 font-semibold leading-relaxed mt-0.5">60% OFF for 12 Months + Free PSD Import</div>
+                                </div>
+                            </div>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mt-4 pt-3 border-t border-emerald-200/70">
+                                <span class="text-xs text-slate-500"><span data-i18n="previewExpiresIn">Expires in</span> <strong class="text-slate-900 font-mono">14:52</strong></span>
+                                <a href="#switcher-engine" class="text-xs font-extrabold text-emerald-700 hover:text-emerald-600 inline-flex items-center gap-1">
+                                    <span data-i18n="previewUnlockCta">Unlock Your Own Offers</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5 shrink-0"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE APP EXPERIENCE: Interactive Instant Breakup & Switcher Engine -->
+    <section id="switcher-engine" class="py-16 sm:py-24 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span data-i18n="engineEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Interactive Switcher Engine</span>
+                <h2 data-i18n="engineTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">
+                    Upload Your Cancellation. Watch Rivals Bid.
+                </h2>
+                <p data-i18n="engineSubtitle" class="text-slate-600 text-sm sm:text-base">
+                    Pick the subscription you're dumping, drop a screenshot/email snippet (or click the 1-click sample receipt), and unlock private switcher deals instantly.
+                </p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 sm:p-10 border border-slate-200/90 shadow-xl">
+                <!-- Progress Stepper -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8 pb-6 border-b border-slate-200/80">
+                    <div id="step-ind-1" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/70 text-emerald-700">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0">1</div>
+                        <span data-i18n="step1Label" class="text-xs sm:text-sm font-bold leading-snug">Select Ex-Brand</span>
+                    </div>
+                    <div id="step-ind-2" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 text-slate-500">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">2</div>
+                        <span data-i18n="step2Label" class="text-xs sm:text-sm font-semibold leading-snug">Verify Breakup</span>
+                    </div>
+                    <div id="step-ind-3" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 text-slate-500">
+                        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center shrink-0">3</div>
+                        <span data-i18n="step3Label" class="text-xs sm:text-sm font-semibold leading-snug">Claim Rival Bribes</span>
+                    </div>
+                </div>
+
+                <!-- STEP 1 & 2 INPUT VIEW -->
+                <div id="engine-input-view" class="space-y-8">
+                    <div>
+                        <label data-i18n="engineStep1Heading" class="block text-sm font-bold text-slate-900 mb-3">
+                            1. Which category &amp; subscription are you breaking up with?
+                        </label>
+                        
+                        <div class="flex flex-wrap gap-2 mb-4" id="engine-category-tabs">
+                            <button type="button" onclick="selectEngineCategory('saas')" data-cat="saas" data-i18n="catSaas" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">
+                                💻 SaaS &amp; Creative
+                            </button>
+                            <button type="button" onclick="selectEngineCategory('fitness')" data-cat="fitness" data-i18n="catFitness" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/70 border border-slate-200 transition">
+                                🏋️ Gym &amp; Fitness
+                            </button>
+                            <button type="button" onclick="selectEngineCategory('telecom')" data-cat="telecom" data-i18n="catTelecom" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/70 border border-slate-200 transition">
+                                📱 Mobile &amp; Internet
+                            </button>
+                            <button type="button" onclick="selectEngineCategory('cloud')" data-cat="cloud" data-i18n="catCloud" class="cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/70 border border-slate-200 transition">
+                                ☁️ Streaming &amp; Cloud
+                            </button>
+                        </div>
+
+                        <div id="engine-brand-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4"></div>
+
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="search" class="w-4 h-4"></i>
+                            </div>
+                            <input type="text" id="custom-brand-input" oninput="handleCustomBrandInput(this.value)" data-i18n-placeholder="customBrandPlaceholder" placeholder="Don't see yours? Type ANY brand name (e.g., HelloFresh, NordVPN, Local Gym)..." class="w-full pl-10 pr-4 py-3 rounded-xl bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 text-xs sm:text-sm text-slate-900 placeholder-slate-400 outline-none transition">
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                            <label data-i18n="engineStep2Heading" class="block text-sm font-bold text-slate-900">
+                                2. Share cancellation proof (or test with 1-click sample)
+                            </label>
+                            <button type="button" onclick="loadSampleReceipt()" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 px-3 py-1.5 rounded-lg transition self-start sm:self-auto">
+                                <i data-lucide="wand-2" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="btnFillSample">Fill Sample Cancellation Receipt</span>
+                            </button>
+                        </div>
+
+                        <div class="mb-4 p-3.5 rounded-2xl bg-emerald-50/80 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-700">
+                                <i data-lucide="mail" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                <span data-i18n="forwardEmailHint"><strong>Easy option:</strong> Forward your cancellation email directly to <code class="font-mono text-emerald-700 font-bold">deals@breakupdeal.com</code></span>
+                            </div>
+                            <button type="button" onclick="copyForwardEmail()" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition shrink-0 shadow-sm">
+                                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="btnCopyEmail">Copy Email</span>
+                            </button>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div id="drop-zone" class="relative border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center bg-slate-50/80 hover:bg-emerald-50/30 transition cursor-pointer flex flex-col items-center justify-center min-h-[180px]" onclick="document.getElementById('file-input').click()">
+                                <input type="file" id="file-input" class="hidden" accept=".png,.jpg,.jpeg,.pdf" onchange="handleFileUpload(event)">
+                                <div id="upload-placeholder">
+                                    <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 shadow-sm flex items-center justify-center mx-auto mb-3 text-emerald-600">
+                                        <i data-lucide="file-up" class="w-6 h-6"></i>
+                                    </div>
+                                    <p data-i18n="dropZoneTitle" class="text-sm font-bold text-slate-800">Click to upload or drag &amp; drop</p>
+                                    <p data-i18n="dropZoneSub" class="text-xs text-slate-500 mt-1">Screenshot or PDF of cancellation screen (Auto-redacted)</p>
+                                </div>
+                                <div id="upload-success-preview" class="hidden w-full">
+                                    <div class="flex items-center justify-between p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-left">
+                                        <div class="flex items-center gap-3 overflow-hidden">
+                                            <i data-lucide="file-check-2" class="w-6 h-6 text-emerald-600 shrink-0"></i>
+                                            <div class="truncate">
+                                                <div id="uploaded-filename" class="text-sm font-bold text-slate-900 truncate">cancellation_receipt.pdf</div>
+                                                <div data-i18n="uploadReadyText" class="text-xs text-emerald-700 font-medium">Ready for AI verification</div>
+                                            </div>
+                                        </div>
+                                        <button type="button" onclick="clearUpload(event)" class="p-1.5 text-slate-400 hover:text-rose-500">
+                                            <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col">
+                                <textarea id="email-snippet" rows="5" data-i18n-placeholder="emailTextareaPlaceholder" placeholder="Or paste your cancellation email confirmation here...&#10;Example: 'Your Adobe Creative Cloud Pro subscription ($59.99/mo) has been canceled effective immediately.'" class="w-full h-full min-h-[180px] rounded-2xl bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 p-4 text-xs sm:text-sm text-slate-800 placeholder-slate-400 outline-none resize-none transition"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-slate-200/80">
+                            <div class="flex items-center gap-2 text-xs text-slate-500">
+                                <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                <span data-i18n="privacyFootNote">Your name, email &amp; billing info are automatically stripped before rivals bid.</span>
+                            </div>
+                            <button type="button" onclick="runVerificationScan()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-2xl font-extrabold text-sm sm:text-base text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-500/25 transition transform active:scale-95">
+                                <i data-lucide="zap" class="w-5 h-5"></i>
+                                <span data-i18n="btnUnlockOffers">Unlock Rival Switcher Offers</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SCANNING ANIMATION VIEW -->
+                <div id="engine-scanning-view" class="hidden py-12 text-center">
+                    <div class="relative w-24 h-28 mx-auto mb-6 rounded-2xl bg-emerald-50/60 border border-emerald-300 flex items-center justify-center overflow-hidden shadow-md">
+                        <i data-lucide="file-text" class="w-10 h-10 text-emerald-700"></i>
+                        <div class="absolute left-0 right-0 h-1 bg-emerald-500 shadow-[0_0_15px_#10B981] animate-scan"></div>
+                    </div>
+                    <h3 id="scan-status-title" class="font-display font-bold text-xl sm:text-2xl text-slate-900 mb-2">
+                        Verifying Cancellation Proof...
+                    </h3>
+                    <p id="scan-status-sub" class="text-sm text-slate-600 max-w-md mx-auto mb-6">
+                        Redacting personal info and broadcasting an anonymous switcher signal to verified competitors.
+                    </p>
+                    <div class="w-full max-w-md mx-auto bg-slate-200 rounded-full h-2.5 overflow-hidden">
+                        <div id="scan-progress-bar" class="bg-gradient-to-r from-emerald-500 to-teal-400 h-full w-1/4 transition-all duration-500"></div>
+                    </div>
+                </div>
+
+                <!-- STEP 3 RESULTS VIEW -->
+                <div id="engine-results-view" class="hidden">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-6 border-b border-slate-200/80">
+                        <div>
+                            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                                <span data-i18n="resultVerifiedBadge">Breakup Verified • 3 Rivals Responded</span>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-slate-900">
+                                <span data-i18n="resultHeadingPrefix">Exclusive Bribes to Dump</span> <span id="result-canceled-brand" class="text-rose-600">Adobe Creative Cloud</span>
+                            </h3>
+                        </div>
+                        <button type="button" onclick="resetEngine()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 border border-slate-200 self-start">
+                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="btnTestAnother">Test Another Brand</span>
+                        </button>
+                    </div>
+
+                    <div id="rival-offers-container" class="grid md:grid-cols-3 gap-5"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECT BLUEPRINT: IDEA & AI CONCEPTION (7 CRITERIA) -->
+    <section id="project-blueprint" class="py-16 sm:py-24 bg-white/60 border-y border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+
+            <!-- Section Header + Quick Jump Pills -->
+            <div class="text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-3 shadow-sm">
+                    <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                    <span data-i18n="bpBadge">AI &amp; Digital Marketing Conception — Complete 7/7 Criteria</span>
+                </div>
+                <h2 data-i18n="bpTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-1 mb-4">
+                    The BreakupDeal Concept &amp; AI Architecture Explained
+                </h2>
+                <p data-i18n="bpSubtitle" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                    A structured breakdown of the problem solved, core features, Multi-Agents + RAG AI architecture, data &amp; tools, system workflow diagram, real-world scenario, and ethical safeguards.
+                </p>
+
+                <!-- 7 Criteria Quick Jump Pills -->
+                <div class="flex flex-wrap items-center justify-center gap-2 mt-6">
+                    <a href="#critere-1" data-i18n="pill1" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 1. Problem, Target &amp; Name</a>
+                    <a href="#critere-2" data-i18n="pill2" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 2. 3 Features &amp; Value</a>
+                    <a href="#critere-3" data-i18n="pill3" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 3. Justified AI Approach</a>
+                    <a href="#critere-4" data-i18n="pill4" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 4. Data, Sources &amp; Tools</a>
+                    <a href="#critere-5" data-i18n="pill5" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 5. System Diagram</a>
+                    <a href="#critere-6" data-i18n="pill6" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 6. Concrete Scenario</a>
+                    <a href="#critere-7" data-i18n="pill7" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-xs font-bold text-slate-700 shadow-sm transition">☑ 7. Constraint &amp; Ethics</a>
+                </div>
+            </div>
+
+            <!-- CRITÈRES 1 & 2 -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Critère 1 -->
+                <article id="critere-1" class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold">
+                            <i data-lucide="target" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c1Tag">Criterion 1 • Problem, Target &amp; Solution</span>
+                        </span>
+                        <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600">Validated ✓</span>
+                    </div>
+                    <h3 data-i18n="c1Title" class="font-display font-bold text-xl text-slate-900 mb-4">
+                        Identified problem, dual target audience, and named solution
+                    </h3>
+                    <div class="space-y-3.5 text-sm text-slate-600 leading-relaxed">
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong data-i18n="c1ProbLabel" class="text-rose-600 block mb-1">Concrete Problem:</strong>
+                            <span data-i18n="c1ProbText">When consumers cancel a subscription (gym, SaaS tool, mobile carrier, cloud plan), they waste time hunting for better alternatives and settle for public pricing, while competing brands spend heavily on cold ads without reaching users at the exact moment they leave a rival.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong data-i18n="c1TargetLabel" class="text-amber-600 block mb-1">Clearly Defined Target:</strong>
+                            <ul class="list-disc list-inside space-y-1 text-slate-600">
+                                <li data-i18n="c1Target1"><strong class="text-slate-900">End Users (B2C / freelancers / SMBs):</strong> subscribers about to cancel or who just canceled a paid service.</li>
+                                <li data-i18n="c1Target2"><strong class="text-slate-900">Competing Brands (B2B):</strong> challenger companies looking to convert high-intent "switchers".</li>
+                            </ul>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200">
+                            <strong data-i18n="c1SolLabel" class="text-emerald-700 block mb-1">Named Solution: BreakupDeal</strong>
+                            <span data-i18n="c1SolText" class="text-slate-700">A web platform where users upload their subscription cancellation confirmation to instantly receive private "Welcome Switcher" deals (e.g., 50% off for 6 months) from direct competitors.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Critère 2 -->
+                <article id="critere-2" class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                            <i data-lucide="layers" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c2Tag">Criterion 2 • 3 Features &amp; Added Value</span>
+                        </span>
+                        <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600">Validated ✓</span>
+                    </div>
+                    <h3 data-i18n="c2Title" class="font-display font-bold text-xl text-slate-900 mb-4">
+                        Three concrete services and unique value proposition
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-600 leading-relaxed mb-4">
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">1</span>
+                            <div data-i18n="c2Feat1">
+                                <strong class="text-slate-900">Proof Reading &amp; Anonymization:</strong> automatic extraction of the canceled brand, price, and category from a screenshot, PDF, or email while stripping personal data (name, email, billing digits).
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">2</span>
+                            <div data-i18n="c2Feat2">
+                                <strong class="text-slate-900">"Welcome Switcher" Offer Matching:</strong> matching the anonymous churn signal against direct competitors' private deal catalogs and calculating annual savings.
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3 p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">3</span>
+                            <div data-i18n="c2Feat3">
+                                <strong class="text-slate-900">Validity Control &amp; Secure Activation:</strong> verifying offer eligibility (non-expired, genuine discount) and issuing a unique single-use switcher promo code.
+                            </div>
+                        </div>
+                    </div>
+                    <div data-i18n="c2Value" class="p-4 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 text-xs sm:text-sm text-slate-700">
+                        <strong class="text-emerald-700">Added Value (Originality):</strong> Unlike public price comparison sites, BreakupDeal unlocks gated buyout discounts that brands cannot advertise on their public homepage (without upsetting existing customers) right at the moment of churn, backed by strict privacy and fact-checking.
+                    </div>
+                </article>
+            </div>
+
+            <!-- CRITÈRES 3 & 4 -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Critère 3 -->
+                <article id="critere-3" class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-xs font-bold">
+                            <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c3Tag">Criterion 3 • Adapted &amp; Justified AI Approach</span>
+                        </span>
+                        <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600">Validated ✓</span>
+                    </div>
+                    <h3 data-i18n="c3Title" class="font-display font-bold text-xl text-slate-900 mb-4">
+                        Multi-Agents + RAG (Retrieval-Augmented Generation) Architecture
+                    </h3>
+                    <div class="space-y-3.5 text-sm text-slate-600 leading-relaxed">
+                        <p data-i18n="c3Intro">
+                            To combine <strong class="text-slate-900">up-to-date commercial knowledge</strong> with <strong class="text-slate-900">specialized, controlled actions</strong>, BreakupDeal pairs a <span class="text-amber-600 font-bold">Multi-Agent</span> workflow with a <span class="text-emerald-700 font-bold">RAG</span> knowledge base:
+                        </p>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong data-i18n="c3RagLabel" class="text-emerald-700 block mb-1">Why RAG?</strong>
+                            <span data-i18n="c3RagText">Partner switcher offers, contract durations, allowed discounts, and public prices change frequently. RAG grounds every recommendation in a verified, up-to-date catalog so the model never hallucinates fake promotions.</span>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong data-i18n="c3AgentsLabel" class="text-amber-600 block mb-1">Why Multi-Agents?</strong>
+                            <span data-i18n="c3AgentsText">Splitting responsibilities across three specialized roles (Extractor/Anonymizer → Offer Matcher → Quality Controller) isolates personal data at step one and enforces strict terms verification before showing offers to the user.</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Critère 4 -->
+                <article id="critere-4" class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-bold">
+                            <i data-lucide="database" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c4Tag">Criterion 4 • Data, Sources &amp; Tools</span>
+                        </span>
+                        <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600">Validated ✓</span>
+                    </div>
+                    <h3 data-i18n="c4Title" class="font-display font-bold text-xl text-slate-900 mb-4">
+                        Resources powering each feature
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-slate-500">
+                                    <th data-i18n="c4Col1" class="py-2.5 pr-3 font-bold">Resource</th>
+                                    <th data-i18n="c4Col2" class="py-2.5 px-3 font-bold">Source / Type</th>
+                                    <th data-i18n="c4Col3" class="py-2.5 pl-3 font-bold">Purpose</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200/70 text-slate-600">
+                                <tr>
+                                    <td data-i18n="c4R1C1" class="py-3 pr-3 font-bold text-slate-900">Cancellation Proof</td>
+                                    <td data-i18n="c4R1C2" class="py-3 px-3">User screenshot, PDF, or email snippet</td>
+                                    <td data-i18n="c4R1C3" class="py-3 pl-3">Identify brand, price, and end date</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="c4R2C1" class="py-3 pr-3 font-bold text-slate-900">Offers &amp; Pricing</td>
+                                    <td data-i18n="c4R2C2" class="py-3 px-3">Updated partner catalog (RAG Base)</td>
+                                    <td data-i18n="c4R2C3" class="py-3 pl-3">Select real discounts and verify facts</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="c4R3C1" class="py-3 pr-3 font-bold text-slate-900">AI Model</td>
+                                    <td data-i18n="c4R3C2" class="py-3 px-3">Multimodal LLM (e.g., Gemini / GPT)</td>
+                                    <td data-i18n="c4R3C3" class="py-3 pl-3">Parse documents, redact PII &amp; summarize</td>
+                                </tr>
+                                <tr>
+                                    <td data-i18n="c4R4C1" class="py-3 pr-3 font-bold text-slate-900">Dedicated Tools</td>
+                                    <td data-i18n="c4R4C2" class="py-3 px-3">OCR/PDF reader, PII filter, RAG search, code generator</td>
+                                    <td data-i18n="c4R4C3" class="py-3 pl-3">Anonymize data and issue unique codes</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </div>
+
+            <!-- CRITÈRE 5 : VISUAL SYSTEM DIAGRAM -->
+            <article id="critere-5" class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                    <div>
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2">
+                            <i data-lucide="git-branch" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c5Tag">Criterion 5 • Diagram: Inputs, Roles, Interactions &amp; Output</span>
+                        </span>
+                        <h3 data-i18n="c5Title" class="font-display font-bold text-xl sm:text-2xl text-slate-900">
+                            BreakupDeal Multi-Agents + RAG System Architecture
+                        </h3>
+                    </div>
+                    <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600 self-start sm:self-center">Validated ✓</span>
+                </div>
+
+                <!-- Visual Pipeline Diagram -->
+                <div class="grid lg:grid-cols-11 gap-4 items-stretch">
+                    <!-- INPUTS -->
+                    <div class="lg:col-span-2 p-4 rounded-2xl bg-rose-50/90 border border-rose-200 flex flex-col justify-between">
+                        <div>
+                            <div data-i18n="diag1Step" class="text-[11px] font-extrabold uppercase tracking-wider text-rose-600 mb-1.5">1. Inputs</div>
+                            <div data-i18n="diag1Title" class="font-bold text-slate-900 text-sm mb-2">User Data</div>
+                            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <li data-i18n="diag1L1">• Proof (image / PDF / email)</li>
+                                <li data-i18n="diag1L2">• Canceled brand &amp; category</li>
+                                <li data-i18n="diag1L3">• Current monthly price</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-rose-200 text-[11px] text-rose-600 font-bold flex items-center gap-1">
+                            <span data-i18n="diag1Foot">Submission</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+
+                    <!-- AGENT 1 -->
+                    <div class="lg:col-span-2 p-4 rounded-2xl bg-amber-50/80 border border-amber-200 flex flex-col justify-between">
+                        <div>
+                            <div data-i18n="diag2Step" class="text-[11px] font-extrabold uppercase tracking-wider text-amber-700 mb-1.5">2. Role: Agent 1</div>
+                            <div data-i18n="diag2Title" class="font-bold text-slate-900 text-sm mb-2">Extractor &amp; Anonymizer</div>
+                            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <li data-i18n="diag2L1">• Reads receipt via OCR/NLP</li>
+                                <li data-i18n="diag2L2">• Strips name, email &amp; IDs</li>
+                                <li data-i18n="diag2L3">• Outputs anonymous signal</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-amber-200 text-[11px] text-amber-700 font-bold flex items-center gap-1">
+                            <span data-i18n="diag2Foot">Anonymous signal</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+
+                    <!-- AGENT 2 + RAG -->
+                    <div class="lg:col-span-3 p-4 rounded-2xl bg-sky-50/80 border border-sky-200 flex flex-col justify-between">
+                        <div>
+                            <div data-i18n="diag3Step" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-700 mb-1.5">3. Role: Agent 2 + RAG</div>
+                            <div data-i18n="diag3Title" class="font-bold text-slate-900 text-sm mb-2">Matcher &amp; RAG Catalog</div>
+                            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <li data-i18n="diag3L1">• Queries RAG catalog of rival deals &amp; public prices</li>
+                                <li data-i18n="diag3L2">• Selects top 3 "Welcome Switcher" offers</li>
+                                <li data-i18n="diag3L3">• Computes annual savings</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-sky-200 text-[11px] text-sky-700 font-bold flex items-center gap-1">
+                            <span data-i18n="diag3Foot">Draft offers</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+
+                    <!-- AGENT 3 CONTROLLER -->
+                    <div class="lg:col-span-2 p-4 rounded-2xl bg-purple-50/80 border border-purple-200 flex flex-col justify-between">
+                        <div>
+                            <div data-i18n="diag4Step" class="text-[11px] font-extrabold uppercase tracking-wider text-purple-700 mb-1.5">4. Role: Agent 3</div>
+                            <div data-i18n="diag4Title" class="font-bold text-slate-900 text-sm mb-2">Quality Controller</div>
+                            <ul class="text-xs text-slate-600 space-y-1.5 leading-relaxed">
+                                <li data-i18n="diag4L1">• Audits discounts &amp; dates vs RAG</li>
+                                <li data-i18n="diag4L2">• <strong class="text-purple-700">Loop:</strong> returns to Agent 2 if expired/inaccurate</li>
+                            </ul>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-purple-200 text-[11px] text-purple-700 font-bold flex items-center gap-1">
+                            <span data-i18n="diag4Foot">Verified deals</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </div>
+                    </div>
+
+                    <!-- OUTPUT -->
+                    <div class="lg:col-span-2 p-4 rounded-2xl bg-emerald-50 border border-emerald-300 flex flex-col justify-between shadow-sm">
+                        <div>
+                            <div data-i18n="diag5Step" class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 mb-1.5">5. Output</div>
+                            <div data-i18n="diag5Title" class="font-bold text-slate-900 text-sm mb-2">Offers &amp; VIP Code</div>
+                            <ul class="text-xs text-slate-700 space-y-1.5 leading-relaxed">
+                                <li data-i18n="diag5L1">• 3 verified deals ranked by savings</li>
+                                <li data-i18n="diag5L2">• Transparent renewal terms</li>
+                                <li data-i18n="diag5L3">• Unique single-use promo code</li>
+                            </ul>
+                        </div>
+                        <div data-i18n="diag5Foot" class="mt-3 pt-2 border-t border-emerald-200 text-[11px] text-emerald-700 font-extrabold">
+                            User final choice ✓
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- CRITÈRES 6 & 7 -->
+            <div class="grid lg:grid-cols-2 gap-6">
+                <!-- Critère 6 : Concrete Scenario -->
+                <article id="critere-6" class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+                            <i data-lucide="film" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c6Tag">Criterion 6 • Concrete Scenario</span>
+                        </span>
+                        <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600">Validated ✓</span>
+                    </div>
+                    <h3 data-i18n="c6Title" class="font-display font-bold text-xl text-slate-900 mb-4">
+                        Real-world walkthrough: Karim cancels Adobe Creative Cloud
+                    </h3>
+                    <div class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                        <div data-i18n="c6S1" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong class="text-slate-900">Step 1 — Trigger:</strong> Karim finds his <em>Adobe Creative Cloud</em> plan at <span class="text-rose-600 font-bold">$59.99/mo</span> too expensive. Right after receiving his cancellation email, he uploads it on BreakupDeal.
+                        </div>
+                        <div data-i18n="c6S2" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong class="text-slate-900">Step 2 — AI Processing:</strong> The <strong>Extractor Agent</strong> detects the brand and price, stripping Karim's email and account ID. The <strong>Matcher Agent</strong> queries the RAG catalog of rival creative tools.
+                        </div>
+                        <div data-i18n="c6S3" class="p-3 rounded-2xl bg-slate-50 border border-slate-200/70">
+                            <strong class="text-slate-900">Step 3 — Quality Audit:</strong> The <strong>Controller Agent</strong> validates three active offers: <em>Affinity Studio + Canva Pro</em> (60% off for 12 mos + PSD import), <em>Figma</em> (3 months free), and <em>DaVinci Resolve</em> ($120 buyout).
+                        </div>
+                        <div data-i18n="c6S4" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-slate-700">
+                            <strong class="text-emerald-700">Step 4 — Outcome:</strong> Karim compares annual savings (<strong class="text-slate-900">$432/yr saved</strong>), picks <em>Affinity + Canva</em>, and copies his unique code <code class="font-mono text-emerald-700 font-bold">BYEADOBE60</code>.
+                        </div>
+                    </div>
+                    <div class="mt-4">
+                        <button type="button" onclick="triggerQuickDemo()" class="inline-flex items-center gap-2 text-xs font-extrabold text-emerald-700 hover:text-emerald-600">
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                            <span data-i18n="c6TryBtn">Run this exact scenario live in the Switcher Engine &uarr;</span>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Critère 7 : Constraint & Ethics -->
+                <article id="critere-7" class="glass-card glass-card-hover rounded-3xl p-6 sm:p-8 border border-slate-200/90 scroll-mt-24">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold">
+                            <i data-lucide="shield-alert" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="c7Tag">Criterion 7 • Constraint &amp; Ethical Issue</span>
+                        </span>
+                        <span data-i18n="validatedTag" class="text-xs font-extrabold text-emerald-600">Validated ✓</span>
+                    </div>
+                    <h3 data-i18n="c7Title" class="font-display font-bold text-xl text-slate-900 mb-4">
+                        Technical, economic, and ethical safeguards
+                    </h3>
+                    <div class="space-y-4 text-sm text-slate-600 leading-relaxed">
+                        <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-200">
+                            <div class="flex items-center gap-2 font-bold text-amber-800 mb-1.5">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                                <span data-i18n="c7ConstraintTitle">Technical &amp; Economic Constraint</span>
+                            </div>
+                            <p data-i18n="c7ConstraintDesc" class="text-xs sm:text-sm text-slate-700 mb-2">
+                                Cancellation receipts come in many heterogeneous formats (blurry screenshots, complex PDFs), and running multiple LLM agents per upload can increase API costs and latency.
+                            </p>
+                            <p data-i18n="c7ConstraintFix" class="text-xs sm:text-sm text-slate-800 bg-white/90 p-2.5 rounded-xl border border-amber-200/80">
+                                <strong>Mitigation:</strong> Cache extraction templates for known brands, prioritize lightweight text parsing before multimodal vision, and offer guided manual confirmation if a receipt is unreadable.
+                            </p>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+                            <div class="flex items-center gap-2 font-bold text-rose-700 mb-1.5">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                <span data-i18n="c7EthicsTitle">Ethical Issue (Data Privacy &amp; Fair Marketing)</span>
+                            </div>
+                            <p data-i18n="c7EthicsDesc" class="text-xs sm:text-sm text-slate-700 mb-2">
+                                Receipts contain sensitive personal identifiable information (name, email, customer ID), and exaggerated discounts or hidden post-promo renewal rates could mislead users.
+                            </p>
+                            <p data-i18n="c7EthicsFix" class="text-xs sm:text-sm text-slate-800 bg-white/90 p-2.5 rounded-xl border border-rose-200/80">
+                                <strong>Mitigation:</strong> Automatic PII redaction before sharing any signal with brands, strict discount verification against the official RAG catalog via the Controller Agent, and clear disclosure of post-promo pricing.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- How It Works (3-Step Visual Flow) -->
+    <section id="how-it-works" class="py-16 sm:py-24 border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span data-i18n="howEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-rose-600">Why Brands Bid For Your Breakup</span>
+                <h2 data-i18n="howTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2 mb-4">
+                    The Exact Second You Quit Is Worth Gold to Rivals
+                </h2>
+                <p data-i18n="howSubtitle" class="text-slate-600 text-sm sm:text-base">
+                    Companies waste billions on cold ads. BreakupDeal connects your verified cancellation directly to hungry competitors ready to pay for your switch.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass-card glass-card-hover reveal-item rounded-3xl p-8 relative">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600 font-display font-extrabold text-xl mb-6">
+                        1
+                    </div>
+                    <h3 data-i18n="howStep1Title" class="font-display font-bold text-xl text-slate-900 mb-3">Cancel &amp; Capture</h3>
+                    <p data-i18n="howStep1Desc" class="text-sm text-slate-600 leading-relaxed">
+                        Hit cancel on your overpriced gym, SaaS subscription, or phone plan. Take a quick screenshot of the confirmation screen or copy the cancellation email.
+                    </p>
+                </div>
+
+                <div class="glass-card glass-card-hover reveal-item rounded-3xl p-8 relative" style="transition-delay: 90ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 font-display font-extrabold text-xl mb-6">
+                        2
+                    </div>
+                    <h3 data-i18n="howStep2Title" class="font-display font-bold text-xl text-slate-900 mb-3">Instant Rival Auction</h3>
+                    <p data-i18n="howStep2Desc" class="text-sm text-slate-600 leading-relaxed">
+                        Our system redacts your personal data and alerts verified direct competitors that a high-intent customer is officially up for grabs right now.
+                    </p>
+                </div>
+
+                <div class="glass-card glass-card-hover reveal-item rounded-3xl p-8 relative" style="transition-delay: 180ms;">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 font-display font-extrabold text-xl mb-6">
+                        3
+                    </div>
+                    <h3 data-i18n="howStep3Title" class="font-display font-bold text-xl text-slate-900 mb-3">Claim &amp; Save Big</h3>
+                    <p data-i18n="howStep3Desc" class="text-sm text-slate-600 leading-relaxed">
+                        Compare private "Welcome Switcher" offers—up to 60% off, free months, or complimentary data migration—never advertised on public websites.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Top Switcher Deals Showcase (Filterable Grid) -->
+    <section id="live-deals" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span data-i18n="dealsEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Active Switcher Bounties</span>
+                    <h2 data-i18n="dealsTitle" class="font-display font-extrabold text-3xl sm:text-4xl text-slate-900 mt-2">
+                        Live "Welcome Switcher" Deals
+                    </h2>
+                </div>
+
+                <div class="flex flex-wrap gap-2" id="showcase-filters">
+                    <button onclick="filterShowcase('all')" data-filter="all" data-i18n="filterAll" class="showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition">All Deals</button>
+                    <button onclick="filterShowcase('saas')" data-filter="saas" data-i18n="filterSaas" class="showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">SaaS</button>
+                    <button onclick="filterShowcase('fitness')" data-filter="fitness" data-i18n="filterFitness" class="showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">Fitness</button>
+                    <button onclick="filterShowcase('telecom')" data-filter="telecom" data-i18n="filterTelecom" class="showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">Telecom</button>
+                    <button onclick="filterShowcase('cloud')" data-filter="cloud" data-i18n="filterCloud" class="showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition">Cloud &amp; Streaming</button>
+                </div>
+            </div>
+
+            <div id="showcase-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="py-16 sm:py-24 bg-white/60 border-t border-slate-200/80">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <span data-i18n="faqEyebrow" class="text-xs font-extrabold uppercase tracking-widest text-emerald-600">Questions &amp; Privacy</span>
+                <h2 data-i18n="faqTitle" class="font-display font-extrabold text-3xl text-slate-900 mt-2">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900">
+                        <span data-i18n="faq1Q">Are my personal details or credit card info shared with brands?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div data-i18n="faq1A" class="hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        Never. Before any competitor sees your switcher signal, our system automatically strips out your name, email address, street address, and payment digits. Rivals only see the verified canceled brand name, plan tier, and cancellation date.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900">
+                        <span data-i18n="faq2Q">Can I upload a cancellation before my billing cycle ends?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div data-i18n="faq2A" class="hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        Yes! The best time to use BreakupDeal is right after you click "Cancel Subscription" and receive the confirmation screen or email—even if you still have 2 weeks left on your current billing cycle.
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl overflow-hidden">
+                    <button type="button" onclick="toggleFaq(this)" class="w-full px-6 py-4 text-left flex items-center justify-between gap-4 font-bold text-sm sm:text-base text-slate-900">
+                        <span data-i18n="faq3Q">Why do competitors offer bigger discounts here than on their own homepage?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-slate-500 transition-transform duration-200 shrink-0"></i>
+                    </button>
+                    <div data-i18n="faq3A" class="hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-200/70 pt-3">
+                        If a software company or gym puts "60% Off" on their public homepage, their existing customers will demand the same discount. On BreakupDeal, offers are gated exclusively to verified switchers leaving a rival—allowing brands to offer aggressive buyouts privately.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 py-10 pb-24 md:pb-10 bg-white text-slate-500 text-xs sm:text-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path d="M12 7H8C6.89543 7 6 7.89543 6 9V23C6 24.1046 6.89543 25 8 25H12" stroke="#F43F5E" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M17.5 7L12.5 16.5H16.5L14.5 25L20.5 15H16.2L17.5 7Z" fill="#10B981"/>
+                    <path d="M20 7H24C25.1046 7 26 7.89543 26 9V23C26 24.1046 25.1046 25 24 25H20" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/>
+                </svg>
+                <span class="font-display font-bold text-slate-900">BreakupDeal</span>
+                <span data-i18n="footerTagline">• Turn every cancellation into a win.</span>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-6 font-medium">
+                <a href="#switcher-engine" data-i18n="footerLink1" class="hover:text-slate-900 transition">Upload Proof</a>
+                <a href="#project-blueprint" data-i18n="footerLink2" class="hover:text-slate-900 transition">Idea &amp; AI Conception</a>
+                <a href="#live-deals" data-i18n="footerLink3" class="hover:text-slate-900 transition">Switcher Deals</a>
+                <button onclick="openBrandModal()" data-i18n="btnForBrands" class="hover:text-slate-900 transition">For Brands</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sticky Mobile Bottom Bar -->
+    <div class="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-white/95 backdrop-blur-xl border-t border-slate-200 flex items-center gap-2.5 shadow-lg">
+        <button type="button" onclick="triggerQuickDemo()" data-i18n="mobileDemoBtn" class="px-4 py-3 rounded-xl text-xs font-bold text-slate-800 bg-slate-100 border border-slate-200 active:scale-95 transition shrink-0">
+            1-Click Demo
+        </button>
+        <a href="#switcher-engine" class="flex-1 inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-emerald-600 to-teal-500 active:scale-95 transition shadow-md shadow-emerald-500/20">
+            <i data-lucide="zap" class="w-4 h-4"></i>
+            <span data-i18n="mobileUploadBtn">Upload Breakup &amp; Get Bribes</span>
+        </a>
+    </div>
+
+    <!-- MODAL 1: Claim VIP Switcher Deal Modal -->
+    <div id="claim-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 border border-emerald-200 relative shadow-2xl">
+            <button onclick="closeClaimModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600 mb-4">
+                <i data-lucide="party-popper" class="w-6 h-6"></i>
+            </div>
+
+            <div data-i18n="modalClaimBadge" class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 mb-1">VIP Switcher Bribe Unlocked</div>
+            <h3 id="modal-brand-title" class="font-display font-extrabold text-2xl text-slate-900 mb-2">Affinity Studio Bundle</h3>
+            <p id="modal-offer-desc" class="text-sm text-slate-600 mb-5">
+                60% OFF for 12 Months + Free PSD/AI File Migration ($432/yr saved)
+            </p>
+
+            <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 mb-5">
+                <div data-i18n="modalCodeLabel" class="text-[11px] uppercase tracking-wider text-slate-500 font-bold mb-1">Your Private Single-Use Switcher Code</div>
+                <div class="flex items-center justify-between gap-2">
+                    <code id="modal-promo-code" class="font-mono font-extrabold text-base sm:text-lg text-emerald-700 tracking-wider">BYEADOBE60</code>
+                    <button type="button" onclick="copyPromoCode()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-xs font-bold text-slate-800 transition shrink-0 shadow-sm">
+                        <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                        <span data-i18n="btnCopy">Copy</span>
+                    </button>
+                </div>
+            </div>
+
+            <button type="button" onclick="closeClaimModal(); showToast(t('toastRedirect'));" data-i18n="modalRedeemBtn" class="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 transition shadow-lg shadow-emerald-500/20">
+                Redeem Switcher Offer Now &rarr;
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Brand Partner Portal Modal -->
+    <div id="brand-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 relative shadow-2xl my-auto">
+            <button onclick="closeBrandModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-3">
+                <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+                <span data-i18n="b2bBadge">Challenger Brand Portal</span>
+            </div>
+            <h3 data-i18n="b2bTitle" class="font-display font-extrabold text-2xl text-slate-900 mb-2">Steal Your Rival's Churned Users</h3>
+            <p data-i18n="b2bSubtitle" class="text-sm text-slate-600 mb-5">
+                Pay only when a verified ex-competitor claims your private "Welcome Switcher" deal.
+            </p>
+
+            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 mb-5">
+                <div class="flex justify-between text-xs mb-1.5">
+                    <span data-i18n="b2bSliderLabel" class="text-slate-600 font-medium">Monthly Rival Breakups Targeted</span>
+                    <span id="b2b-leads-val" class="font-bold text-slate-900">250 switchers/mo</span>
+                </div>
+                <input type="range" id="b2b-slider" min="50" max="1000" step="50" value="250" oninput="updateB2BCalc()" class="w-full accent-emerald-600 cursor-pointer mb-3">
+                <div class="grid grid-cols-2 gap-2.5 text-center">
+                    <div class="p-2.5 rounded-xl bg-white border border-slate-200">
+                        <div data-i18n="b2bEstCust" class="text-[10px] text-slate-500 font-semibold">Est. New Customers</div>
+                        <div id="b2b-customers" class="font-display font-extrabold text-base text-slate-900">95 / mo</div>
+                    </div>
+                    <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                        <div data-i18n="b2bCacSave" class="text-[10px] text-emerald-700 font-semibold">CAC Savings vs Ads</div>
+                        <div class="font-display font-extrabold text-base text-emerald-700">-68%</div>
+                    </div>
+                </div>
+            </div>
+
+            <form onsubmit="submitBrandForm(event)" class="space-y-3.5">
+                <div>
+                    <label data-i18n="b2bField1" class="block text-xs font-bold text-slate-700 mb-1">Your Brand Name</label>
+                    <input type="text" required placeholder="e.g., Linear, Crunch Fitness, Mint Mobile" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label data-i18n="b2bField2" class="block text-xs font-bold text-slate-700 mb-1">Direct Competitor(s) to Intercept</label>
+                    <input type="text" required placeholder="e.g., Jira, Planet Fitness, Verizon" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label data-i18n="b2bField3" class="block text-xs font-bold text-slate-700 mb-1">Your Private Switcher Bribe</label>
+                    <input type="text" required placeholder="e.g., 50% off for 6 months + free onboarding" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:border-emerald-500 outline-none">
+                </div>
+                <div>
+                    <label data-i18n="b2bField4" class="block text-xs font-bold text-slate-700 mb-1">Work Email</label>
+                    <input type="email" required placeholder="growth@yourcompany.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-sm text-slate-900 focus:border-emerald-500 outline-none">
+                </div>
+                <button type="submit" data-i18n="b2bSubmitBtn" class="w-full py-3.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 transition mt-1 shadow-md">
+                    Activate Switcher Campaign
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // --- TRANSLATIONS DICTIONARY (EN / FR) ---
+        const TRANSLATIONS = {
+            en: {
+                brandTagline: "Switch & Get Bribed",
+                navEngine: "Switcher Engine",
+                navBlueprint: "Idea & AI Blueprint",
+                navHow: "How It Works",
+                navDeals: "Live Deals",
+                navFaq: "FAQ",
+                btnForBrands: "For Brands",
+                btnGetOffers: "Get Offers",
+                heroBadge: "Turn Your Subscription Breakup Into Instant Cash Savings",
+                heroTitleLine1: "Don’t Just Cancel.",
+                heroTitleLine2: "Get Bribed to Switch.",
+                heroDesc: 'Quitting your gym, SaaS tool, phone carrier, or cloud plan? Upload your cancellation proof and watch direct rivals compete with <strong class="text-slate-900">up to 60% off private "Welcome Switcher" deals</strong> in seconds.',
+                heroPrimaryCta: "Upload Cancellation & Get Offers",
+                heroSecondaryCta: "Try Instant Sample Receipt",
+                stat1Label: "Avg. Annual Savings",
+                stat2Label: "Rival Bid Speed",
+                stat3Label: "Auto-Redacted Privacy",
+                previewHeader: "Live Switcher Auction Preview",
+                previewLiveBadge: "3 Rivals Bidding",
+                previewVerifiedBreakup: "Verified Breakup",
+                previewCanceledTag: "CANCELED",
+                previewArrowText: "Direct Rivals Fighting to Win You",
+                previewTopBribe: "Top Bribe",
+                previewSaveAmount: "Save $432/yr",
+                previewOfferDetail: "60% OFF for 12 Months + Free PSD Import",
+                previewExpiresIn: "Expires in",
+                previewUnlockCta: "Unlock Your Own Offers",
+                engineEyebrow: "Interactive Switcher Engine",
+                engineTitle: "Upload Your Cancellation. Watch Rivals Bid.",
+                engineSubtitle: "Pick the subscription you're dumping, drop a screenshot/email snippet (or click the 1-click sample receipt), and unlock private switcher deals instantly.",
+                step1Label: "Select Ex-Brand",
+                step2Label: "Verify Breakup",
+                step3Label: "Claim Rival Bribes",
+                engineStep1Heading: "1. Which category & subscription are you breaking up with?",
+                catSaas: "💻 SaaS & Creative",
+                catFitness: "🏋️ Gym & Fitness",
+                catTelecom: "📱 Mobile & Internet",
+                catCloud: "☁️ Streaming & Cloud",
+                customBrandPlaceholder: "Don't see yours? Type ANY brand name (e.g., HelloFresh, NordVPN, Local Gym)...",
+                engineStep2Heading: "2. Share cancellation proof (or test with 1-click sample)",
+                btnFillSample: "Fill Sample Cancellation Receipt",
+                forwardEmailHint: '<strong>Easy option:</strong> Forward your cancellation email directly to <code class="font-mono text-emerald-700 font-bold">deals@breakupdeal.com</code>',
+                btnCopyEmail: "Copy Email",
+                dropZoneTitle: "Click to upload or drag & drop",
+                dropZoneSub: "Screenshot or PDF of cancellation screen (Auto-redacted)",
+                uploadReadyText: "Ready for AI verification",
+                emailTextareaPlaceholder: "Or paste your cancellation email confirmation here...\nExample: 'Your Adobe Creative Cloud Pro subscription ($59.99/mo) has been canceled effective immediately.'",
+                privacyFootNote: "Your name, email & billing info are automatically stripped before rivals bid.",
+                btnUnlockOffers: "Unlock Rival Switcher Offers",
+                resultVerifiedBadge: "Breakup Verified • 3 Rivals Responded",
+                resultHeadingPrefix: "Exclusive Bribes to Dump",
+                btnTestAnother: "Test Another Brand",
+                cancelingBadge: "Canceling",
+                savePerYr: "Save",
+                expiresInHrs: "Offer expires in",
+                claimBribeBtn: "Claim VIP Bribe →",
+                quittingLabel: "Quitting",
+                switchToLabel: "Switch To",
+                unlockDealLink: "Unlock Deal",
+
+                // Blueprint 7 Criteria (EN)
+                bpBadge: "AI & Digital Marketing Conception — Complete 7/7 Criteria",
+                bpTitle: "The BreakupDeal Concept & AI Architecture Explained",
+                bpSubtitle: "A structured breakdown of the problem solved, core features, Multi-Agents + RAG AI architecture, data & tools, system workflow diagram, real-world scenario, and ethical safeguards.",
+                pill1: "☑ 1. Problem, Target & Name",
+                pill2: "☑ 2. 3 Features & Value",
+                pill3: "☑ 3. Justified AI Approach",
+                pill4: "☑ 4. Data, Sources & Tools",
+                pill5: "☑ 5. System Diagram",
+                pill6: "☑ 6. Concrete Scenario",
+                pill7: "☑ 7. Constraint & Ethics",
+                validatedTag: "Validated ✓",
+                c1Tag: "Criterion 1 • Problem, Target & Solution",
+                c1Title: "Identified problem, dual target audience, and named solution",
+                c1ProbLabel: "Concrete Problem:",
+                c1ProbText: "When consumers cancel a subscription (gym, SaaS tool, mobile carrier, cloud plan), they waste time hunting for better alternatives and settle for public pricing, while competing brands spend heavily on cold ads without reaching users at the exact moment they leave a rival.",
+                c1TargetLabel: "Clearly Defined Target:",
+                c1Target1: '<strong class="text-slate-900">End Users (B2C / freelancers / SMBs):</strong> subscribers about to cancel or who just canceled a paid service.',
+                c1Target2: '<strong class="text-slate-900">Competing Brands (B2B):</strong> challenger companies looking to convert high-intent "switchers".',
+                c1SolLabel: "Named Solution: BreakupDeal",
+                c1SolText: 'A web platform where users upload their subscription cancellation confirmation to instantly receive private "Welcome Switcher" deals (e.g., 50% off for 6 months) from direct competitors.',
+
+                c2Tag: "Criterion 2 • 3 Features & Added Value",
+                c2Title: "Three concrete services and unique value proposition",
+                c2Feat1: '<strong class="text-slate-900">Proof Reading &amp; Anonymization:</strong> automatic extraction of the canceled brand, price, and category from a screenshot, PDF, or email while stripping personal data (name, email, billing digits).',
+                c2Feat2: '<strong class="text-slate-900">"Welcome Switcher" Offer Matching:</strong> matching the anonymous churn signal against direct competitors\' private deal catalogs and calculating annual savings.',
+                c2Feat3: '<strong class="text-slate-900">Validity Control &amp; Secure Activation:</strong> verifying offer eligibility (non-expired, genuine discount) and issuing a unique single-use switcher promo code.',
+                c2Value: '<strong class="text-emerald-700">Added Value (Originality):</strong> Unlike public price comparison sites, BreakupDeal unlocks gated buyout discounts that brands cannot advertise on their public homepage (without upsetting existing customers) right at the moment of churn, backed by strict privacy and fact-checking.',
+
+                c3Tag: "Criterion 3 • Adapted & Justified AI Approach",
+                c3Title: "Multi-Agents + RAG (Retrieval-Augmented Generation) Architecture",
+                c3Intro: 'To combine <strong class="text-slate-900">up-to-date commercial knowledge</strong> with <strong class="text-slate-900">specialized, controlled actions</strong>, BreakupDeal pairs a <span class="text-amber-600 font-bold">Multi-Agent</span> workflow with a <span class="text-emerald-700 font-bold">RAG</span> knowledge base:',
+                c3RagLabel: "Why RAG?",
+                c3RagText: "Partner switcher offers, contract durations, allowed discounts, and public prices change frequently. RAG grounds every recommendation in a verified, up-to-date catalog so the model never hallucinates fake promotions.",
+                c3AgentsLabel: "Why Multi-Agents?",
+                c3AgentsText: "Splitting responsibilities across three specialized roles (Extractor/Anonymizer → Offer Matcher → Quality Controller) isolates personal data at step one and enforces strict terms verification before showing offers to the user.",
+
+                c4Tag: "Criterion 4 • Data, Sources & Tools",
+                c4Title: "Resources powering each feature",
+                c4Col1: "Resource",
+                c4Col2: "Source / Type",
+                c4Col3: "Purpose",
+                c4R1C1: "Cancellation Proof",
+                c4R1C2: "User screenshot, PDF, or email snippet",
+                c4R1C3: "Identify brand, price, and end date",
+                c4R2C1: "Offers & Pricing",
+                c4R2C2: "Updated partner catalog (RAG Base)",
+                c4R2C3: "Select real discounts and verify facts",
+                c4R3C1: "AI Model",
+                c4R3C2: "Multimodal LLM (e.g., Gemini / GPT)",
+                c4R3C3: "Parse documents, redact PII & summarize",
+                c4R4C1: "Dedicated Tools",
+                c4R4C2: "OCR/PDF reader, PII filter, RAG search, code generator",
+                c4R4C3: "Anonymize data and issue unique codes",
+
+                c5Tag: "Criterion 5 • Diagram: Inputs, Roles, Interactions & Output",
+                c5Title: "BreakupDeal Multi-Agents + RAG System Architecture",
+                diag1Step: "1. Inputs",
+                diag1Title: "User Data",
+                diag1L1: "• Proof (image / PDF / email)",
+                diag1L2: "• Canceled brand & category",
+                diag1L3: "• Current monthly price",
+                diag1Foot: "Submission",
+                diag2Step: "2. Role: Agent 1",
+                diag2Title: "Extractor & Anonymizer",
+                diag2L1: "• Reads receipt via OCR/NLP",
+                diag2L2: "• Strips name, email & IDs",
+                diag2L3: "• Outputs anonymous signal",
+                diag2Foot: "Anonymous signal",
+                diag3Step: "3. Role: Agent 2 + RAG",
+                diag3Title: "Matcher & RAG Catalog",
+                diag3L1: "• Queries RAG catalog of rival deals & public prices",
+                diag3L2: '• Selects top 3 "Welcome Switcher" offers',
+                diag3L3: "• Computes annual savings",
+                diag3Foot: "Draft offers",
+                diag4Step: "4. Role: Agent 3",
+                diag4Title: "Quality Controller",
+                diag4L1: "• Audits discounts & dates vs RAG",
+                diag4L2: '• <strong class="text-purple-700">Loop:</strong> returns to Agent 2 if expired/inaccurate',
+                diag4Foot: "Verified deals",
+                diag5Step: "5. Output",
+                diag5Title: "Offers & VIP Code",
+                diag5L1: "• 3 verified deals ranked by savings",
+                diag5L2: "• Transparent renewal terms",
+                diag5L3: "• Unique single-use promo code",
+                diag5Foot: "User final choice ✓",
+
+                c6Tag: "Criterion 6 • Concrete Scenario",
+                c6Title: "Real-world walkthrough: Karim cancels Adobe Creative Cloud",
+                c6S1: '<strong class="text-slate-900">Step 1 — Trigger:</strong> Karim finds his <em>Adobe Creative Cloud</em> plan at <span class="text-rose-600 font-bold">$59.99/mo</span> too expensive. Right after receiving his cancellation email, he uploads it on BreakupDeal.',
+                c6S2: '<strong class="text-slate-900">Step 2 — AI Processing:</strong> The <strong>Extractor Agent</strong> detects the brand and price, stripping Karim\'s email and account ID. The <strong>Matcher Agent</strong> queries the RAG catalog of rival creative tools.',
+                c6S3: '<strong class="text-slate-900">Step 3 — Quality Audit:</strong> The <strong>Controller Agent</strong> validates three active offers: <em>Affinity Studio + Canva Pro</em> (60% off for 12 mos + PSD import), <em>Figma</em> (3 months free), and <em>DaVinci Resolve</em> ($120 buyout).',
+                c6S4: '<strong class="text-emerald-700">Step 4 — Outcome:</strong> Karim compares annual savings (<strong class="text-slate-900">$432/yr saved</strong>), picks <em>Affinity + Canva</em>, and copies his unique code <code class="font-mono text-emerald-700 font-bold">BYEADOBE60</code>.',
+                c6TryBtn: "Run this exact scenario live in the Switcher Engine ↑",
+
+                c7Tag: "Criterion 7 • Constraint & Ethical Issue",
+                c7Title: "Technical, economic, and ethical safeguards",
+                c7ConstraintTitle: "Technical & Economic Constraint",
+                c7ConstraintDesc: "Cancellation receipts come in many heterogeneous formats (blurry screenshots, complex PDFs), and running multiple LLM agents per upload can increase API costs and latency.",
+                c7ConstraintFix: "<strong>Mitigation:</strong> Cache extraction templates for known brands, prioritize lightweight text parsing before multimodal vision, and offer guided manual confirmation if a receipt is unreadable.",
+                c7EthicsTitle: "Ethical Issue (Data Privacy & Fair Marketing)",
+                c7EthicsDesc: "Receipts contain sensitive personal identifiable information (name, email, customer ID), and exaggerated discounts or hidden post-promo renewal rates could mislead users.",
+                c7EthicsFix: "<strong>Mitigation:</strong> Automatic PII redaction before sharing any signal with brands, strict discount verification against the official RAG catalog via the Controller Agent, and clear disclosure of post-promo pricing.",
+
+                // How It Works, Deals, FAQ, Footer, Modals
+                howEyebrow: "Why Brands Bid For Your Breakup",
+                howTitle: "The Exact Second You Quit Is Worth Gold to Rivals",
+                howSubtitle: "Companies waste billions on cold ads. BreakupDeal connects your verified cancellation directly to hungry competitors ready to pay for your switch.",
+                howStep1Title: "Cancel & Capture",
+                howStep1Desc: "Hit cancel on your overpriced gym, SaaS subscription, or phone plan. Take a quick screenshot of the confirmation screen or copy the cancellation email.",
+                howStep2Title: "Instant Rival Auction",
+                howStep2Desc: "Our system redacts your personal data and alerts verified direct competitors that a high-intent customer is officially up for grabs right now.",
+                howStep3Title: "Claim & Save Big",
+                howStep3Desc: 'Compare private "Welcome Switcher" offers—up to 60% off, free months, or complimentary data migration—never advertised on public websites.',
+                dealsEyebrow: "Active Switcher Bounties",
+                dealsTitle: 'Live "Welcome Switcher" Deals',
+                filterAll: "All Deals",
+                filterSaas: "SaaS",
+                filterFitness: "Fitness",
+                filterTelecom: "Telecom",
+                filterCloud: "Cloud & Streaming",
+                faqEyebrow: "Questions & Privacy",
+                faqTitle: "Frequently Asked Questions",
+                faq1Q: "Are my personal details or credit card info shared with brands?",
+                faq1A: "Never. Before any competitor sees your switcher signal, our system automatically strips out your name, email address, street address, and payment digits. Rivals only see the verified canceled brand name, plan tier, and cancellation date.",
+                faq2Q: "Can I upload a cancellation before my billing cycle ends?",
+                faq2A: 'Yes! The best time to use BreakupDeal is right after you click "Cancel Subscription" and receive the confirmation screen or email—even if you still have 2 weeks left on your current billing cycle.',
+                faq3Q: "Why do competitors offer bigger discounts here than on their own homepage?",
+                faq3A: 'If a software company or gym puts "60% Off" on their public homepage, their existing customers will demand the same discount. On BreakupDeal, offers are gated exclusively to verified switchers leaving a rival—allowing brands to offer aggressive buyouts privately.',
+                footerTagline: "• Turn every cancellation into a win.",
+                footerLink1: "Upload Proof",
+                footerLink2: "Idea & AI Conception",
+                footerLink3: "Switcher Deals",
+                mobileDemoBtn: "1-Click Demo",
+                mobileUploadBtn: "Upload Breakup & Get Bribes",
+                modalClaimBadge: "VIP Switcher Bribe Unlocked",
+                modalCodeLabel: "Your Private Single-Use Switcher Code",
+                btnCopy: "Copy",
+                modalRedeemBtn: "Redeem Switcher Offer Now →",
+                b2bBadge: "Challenger Brand Portal",
+                b2bTitle: "Steal Your Rival's Churned Users",
+                b2bSubtitle: 'Pay only when a verified ex-competitor claims your private "Welcome Switcher" deal.',
+                b2bSliderLabel: "Monthly Rival Breakups Targeted",
+                b2bEstCust: "Est. New Customers",
+                b2bCacSave: "CAC Savings vs Ads",
+                b2bField1: "Your Brand Name",
+                b2bField2: "Direct Competitor(s) to Intercept",
+                b2bField3: "Your Private Switcher Bribe",
+                b2bField4: "Work Email",
+                b2bSubmitBtn: "Activate Switcher Campaign",
+
+                // Dynamic JS Toasts & Scan Texts
+                toastCopiedEmail: 'Copied "deals@breakupdeal.com" — forward your cancellation email anytime!',
+                toastAttached: 'Attached "{name}" for AI verification',
+                toastMissingProof: 'Please upload a receipt, paste text, or click "Fill Sample Cancellation Receipt".',
+                scanTitle1: "Agent 1: Redacting Personal Data from {brand}...",
+                scanSub1: "Stripping PII & structuring anonymous cancellation signal.",
+                scanTitle2: "Agent 2 + RAG & Agent 3: Matching & Verifying Rivals...",
+                scanSub2: "Querying live partner catalog & validating switcher terms.",
+                toastUnlocked: "3 verified rival switcher bribes unlocked!",
+                toastLoadedBrand: "Loaded {brand} — upload receipt or click sample proof!",
+                toastCopiedCode: 'Copied promo code "{code}" to clipboard!',
+                toastRedirect: "Redirecting to partner switcher checkout with your code applied!",
+                toastBrandSuccess: "Brand partner request received! Our team will activate your switcher rules within 24 hours."
+            },
+            fr: {
+                brandTagline: "Résiliez & Soyez Récompensé",
+                navEngine: "Moteur Switcher",
+                navBlueprint: "L'Idée & Conception IA",
+                navHow: "Comment ça marche",
+                navDeals: "Offres en direct",
+                navFaq: "FAQ",
+                btnForBrands: "Espace Marques",
+                btnGetOffers: "Voir les Offres",
+                heroBadge: "Transformez Votre Résiliation d'Abonnement en Économies Immédiates",
+                heroTitleLine1: "Ne Résiliez Pas Juste.",
+                heroTitleLine2: "Faites-Vous Payer Pour Changer.",
+                heroDesc: 'Vous quittez votre salle de sport, outil SaaS, opérateur mobile ou cloud ? Déposez votre preuve de résiliation et regardez les concurrents directs rivaliser avec <strong class="text-slate-900">jusqu’à -60 % d’offres privées « Welcome Switcher »</strong> en quelques secondes.',
+                heroPrimaryCta: "Déposer ma Résiliation & Voir les Offres",
+                heroSecondaryCta: "Tester avec un Reçu Exemple",
+                stat1Label: "Économie Annuelle Moy.",
+                stat2Label: "Vitesse des Offres",
+                stat3Label: "Anonymisation Auto",
+                previewHeader: "Aperçu d'Enchères Switcher en Direct",
+                previewLiveBadge: "3 Concurrents en Lice",
+                previewVerifiedBreakup: "Résiliation Vérifiée",
+                previewCanceledTag: "RÉSILIÉ",
+                previewArrowText: "Les concurrents directs se battent pour vous",
+                previewTopBribe: "Meilleure Offre",
+                previewSaveAmount: "Économisez 432 $/an",
+                previewOfferDetail: "-60 % pendant 12 mois + Import PSD gratuit",
+                previewExpiresIn: "Expire dans",
+                previewUnlockCta: "Débloquer mes propres offres",
+                engineEyebrow: "Moteur Interactif Switcher",
+                engineTitle: "Déposez Votre Résiliation. Les Concurrents Enchérissent.",
+                engineSubtitle: "Choisissez l'abonnement que vous quittez, déposez une capture/e-mail (ou cliquez sur le reçu exemple) et débloquez instantanément des offres privées.",
+                step1Label: "Choisir la Marque",
+                step2Label: "Vérifier la Preuve",
+                step3Label: "Réclamer les Offres",
+                engineStep1Heading: "1. Quelle catégorie et quel abonnement résiliez-vous ?",
+                catSaas: "💻 SaaS & Création",
+                catFitness: "🏋️ Sport & Fitness",
+                catTelecom: "📱 Mobile & Internet",
+                catCloud: "☁️ Streaming & Cloud",
+                customBrandPlaceholder: "Marque absente ? Tapez N'IMPORTE QUELLE marque (ex. HelloFresh, NordVPN, Salle locale)...",
+                engineStep2Heading: "2. Partagez la preuve de résiliation (ou testez avec l'exemple en 1 clic)",
+                btnFillSample: "Remplir un Reçu de Résiliation Exemple",
+                forwardEmailHint: '<strong>Option rapide :</strong> Transférez votre e-mail de résiliation à <code class="font-mono text-emerald-700 font-bold">deals@breakupdeal.com</code>',
+                btnCopyEmail: "Copier l'e-mail",
+                dropZoneTitle: "Cliquez pour importer ou glissez-déposez",
+                dropZoneSub: "Capture d'écran ou PDF de confirmation (Anonymisé automatiquement)",
+                uploadReadyText: "Prêt pour la vérification IA",
+                emailTextareaPlaceholder: "Ou collez le texte de votre e-mail de résiliation ici...\nExemple : « Votre abonnement Adobe Creative Cloud (59,99 $/mois) a bien été résilié. »",
+                privacyFootNote: "Votre nom, e-mail et infos bancaires sont supprimés avant toute offre concurrente.",
+                btnUnlockOffers: "Débloquer les Offres Concurrentes",
+                resultVerifiedBadge: "Résiliation Vérifiée • 3 Concurrents ont Répondu",
+                resultHeadingPrefix: "Offres Exclusives pour Quitter",
+                btnTestAnother: "Tester une Autre Marque",
+                cancelingBadge: "Résiliation de",
+                savePerYr: "Économie",
+                expiresInHrs: "L'offre expire dans",
+                claimBribeBtn: "Réclamer l'Offre VIP →",
+                quittingLabel: "Vous quittez",
+                switchToLabel: "Passez chez",
+                unlockDealLink: "Débloquer l'offre",
+
+                // Blueprint 7 Criteria (FR)
+                bpBadge: "Idéation & IA en Marketing Digital — Dossier Complet (7/7 Critères)",
+                bpTitle: "L'Idée BreakupDeal & Conception IA Expliquée",
+                bpSubtitle: "Présentation structurée du problème résolu, des fonctionnalités, de l’architecture Multi-Agents + RAG, des données et outils mobilisés, du schéma fonctionnel, d’un scénario concret et des mesures éthiques.",
+                pill1: "☑ 1. Problème, Cible & Nom",
+                pill2: "☑ 2. 3 Fonctionnalités & Valeur",
+                pill3: "☑ 3. Approche IA Justifiée",
+                pill4: "☑ 4. Données, Sources & Outils",
+                pill5: "☑ 5. Schéma & Interactions",
+                pill6: "☑ 6. Scénario Concret",
+                pill7: "☑ 7. Contrainte & Éthique",
+                validatedTag: "Validé ✓",
+                c1Tag: "Critère 1 • Problème, Cible & Solution",
+                c1Title: "Problème identifié, double cible et solution nommée",
+                c1ProbLabel: "Problème concret :",
+                c1ProbText: "Lorsqu’un consommateur résilie un abonnement (salle de sport, outil SaaS, forfait mobile, service cloud), il perd du temps à chercher une alternative avantageuse et subit les tarifs publics standards, tandis que les concurrents dépensent des budgets publicitaires élevés sans capter l’utilisateur au moment précis où il quitte un rival.",
+                c1TargetLabel: "Cible clairement définie :",
+                c1Target1: '<strong class="text-slate-900">Utilisateurs finaux (B2C / freelances / PME) :</strong> abonnés sur le point de résilier ou venant de résilier un service payant.',
+                c1Target2: '<strong class="text-slate-900">Marques concurrentes (B2B) :</strong> entreprises challengers souhaitant convertir des clients qualifiés à forte intention de changement (« switchers »).',
+                c1SolLabel: "Solution nommée : BreakupDeal",
+                c1SolText: "Une plateforme web où l’utilisateur dépose la confirmation de résiliation de son abonnement actuel afin de recevoir instantanément des offres privées de bienvenue (« Welcome Switcher Deals », ex. -50 % pendant 6 mois) de la part des concurrents directs.",
+
+                c2Tag: "Critère 2 • 3 Fonctionnalités & Valeur Ajoutée",
+                c2Title: "Trois services concrets et originalité de l’offre",
+                c2Feat1: '<strong class="text-slate-900">Lecture et anonymisation de la preuve :</strong> extraction automatique de la marque quittée, du tarif et de la catégorie depuis une capture, un PDF ou un e-mail, avec suppression des données personnelles (nom, e-mail, n° client/carte).',
+                c2Feat2: '<strong class="text-slate-900">Matching et génération d’offres « Welcome Switcher » :</strong> mise en relation du signal anonyme de résiliation avec le catalogue d’offres exclusives des concurrents directs et calcul des économies annuelles.',
+                c2Feat3: '<strong class="text-slate-900">Contrôle de validité et activation sécurisée :</strong> vérification des conditions d’éligibilité (offre non expirée, remise réelle) et délivrance d’un code promotionnel unique à activer chez le concurrent.',
+                c2Value: '<strong class="text-emerald-700">Valeur ajoutée (originalité) :</strong> contrairement à un simple comparateur public, BreakupDeal débloque des remises privées que les marques ne peuvent pas afficher publiquement (pour ne pas frustrer leurs clients existants) au moment exact du désengagement, tout en garantissant l’anonymat et la véracité des conditions.',
+
+                c3Tag: "Critère 3 • Approche IA Adaptée & Justifiée",
+                c3Title: "Architecture Multi-Agents + RAG (Retrieval-Augmented Generation)",
+                c3Intro: 'Pour répondre aux besoins simultanés de <strong class="text-slate-900">connaissances métiers actualisées</strong> et d’<strong class="text-slate-900">actions spécialisées contrôlées</strong>, BreakupDeal combine une approche <span class="text-amber-600 font-bold">Multi-Agents</span> et un système <span class="text-emerald-700 font-bold">RAG</span> :',
+                c3RagLabel: "Justification du RAG :",
+                c3RagText: "Les offres partenaires, leurs durées d’engagement, leurs remises autorisées et les prix publics évoluent constamment. Le RAG ancre les réponses dans un catalogue actualisé d’offres vérifiées, empêchant le modèle d’inventer des promotions fictives.",
+                c3AgentsLabel: "Justification du Multi-Agents :",
+                c3AgentsText: "La séparation en trois rôles spécialisés (Extraction/Anonymisation → Matching/Proposition → Contrôle qualité) permet d’isoler les données personnelles dès la première étape et d’imposer une vérification stricte des conditions avant tout affichage à l’utilisateur.",
+
+                c4Tag: "Critère 4 • Données, Sources & Outils",
+                c4Title: "Ressources mobilisées pour chaque fonctionnalité",
+                c4Col1: "Ressource",
+                c4Col2: "Source / Nature",
+                c4Col3: "Utilité",
+                c4R1C1: "Preuve de résiliation",
+                c4R1C2: "Capture d’écran, PDF ou e-mail utilisateur",
+                c4R1C3: "Identifier marque, tarif et date de fin",
+                c4R2C1: "Offres & tarifs",
+                c4R2C2: "Catalogue partenaire actualisé (Base RAG)",
+                c4R2C3: "Sélectionner les remises réelles et vérifier les faits",
+                c4R3C1: "Modèle IA",
+                c4R3C2: "LLM multimodal (ex. Gemini / GPT)",
+                c4R3C3: "Lire le document, masquer les PII et synthétiser",
+                c4R4C1: "Outils dédiés",
+                c4R4C2: "OCR/PDF, filtre PII, recherche RAG, générateur de codes",
+                c4R4C3: "Anonymiser et délivrer un code unique valide",
+
+                c5Tag: "Critère 5 • Schéma : Entrées, Rôles, Interactions & Résultat",
+                c5Title: "Architecture Multi-Agents + RAG de BreakupDeal",
+                diag1Step: "1. Entrées",
+                diag1Title: "Données Utilisateur",
+                diag1L1: "• Preuve (capture / PDF / e-mail)",
+                diag1L2: "• Marque quittée & catégorie",
+                diag1L3: "• Tarif mensuel actuel",
+                diag1Foot: "Transmission",
+                diag2Step: "2. Rôle : Agent 1",
+                diag2Title: "Extracteur & Anonymiseur",
+                diag2L1: "• Lit le reçu via OCR/NLP",
+                diag2L2: "• Supprime nom, e-mail, n° client",
+                diag2L3: "• Crée un signal anonyme",
+                diag2Foot: "Signal anonyme",
+                diag3Step: "3. Rôle : Agent 2 + RAG",
+                diag3Title: "Matcher & Catalogue RAG",
+                diag3L1: "• Interroge la base RAG des marques concurrentes & tarifs",
+                diag3L2: "• Sélectionne 3 offres « Welcome Switcher »",
+                diag3L3: "• Calcule l’économie annuelle",
+                diag3Foot: "Brouillons d'offres",
+                diag4Step: "4. Rôle : Agent 3",
+                diag4Title: "Agent Contrôleur",
+                diag4L1: "• Vérifie remises & dates vs base RAG",
+                diag4L2: '• <strong class="text-purple-700">Boucle :</strong> renvoie à l’Agent 2 si expirée/erronée',
+                diag4Foot: "Validation",
+                diag5Step: "5. Résultat",
+                diag5Title: "Offres & Code VIP",
+                diag5L1: "• 3 offres vérifiées classées par gain",
+                diag5L2: "• Conditions transparentes",
+                diag5L3: "• Code promo unique activable",
+                diag5Foot: "Choix final utilisateur ✓",
+
+                c6Tag: "Critère 6 • Scénario Concret",
+                c6Title: "Parcours réel : Karim résilie Adobe Creative Cloud",
+                c6S1: '<strong class="text-slate-900">Étape 1 — Déclencheur :</strong> Karim trouve son abonnement <em>Adobe Creative Cloud</em> à <span class="text-rose-600 font-bold">59,99 $/mois</span> trop coûteux. Dès réception de l’e-mail confirmant sa résiliation, il le dépose sur BreakupDeal.',
+                c6S2: '<strong class="text-slate-900">Étape 2 — Traitement IA :</strong> L’<strong>Agent Extracteur</strong> identifie la marque et le tarif, puis efface l’adresse e-mail et l’identifiant client de Karim. L’<strong>Agent Matcher</strong> interroge le catalogue RAG des éditeurs créatifs concurrents.',
+                c6S3: '<strong class="text-slate-900">Étape 3 — Contrôle :</strong> L’<strong>Agent Contrôleur</strong> valide trois offres actives : <em>Affinity Studio + Canva Pro</em> (-60 % sur 12 mois + import PSD), <em>Figma</em> (3 mois gratuits) et <em>DaVinci Resolve</em> (remise licence).',
+                c6S4: '<strong class="text-emerald-700">Étape 4 — Résultat concret :</strong> Karim compare l’économie annuelle (<strong class="text-slate-900">432 $/an économisés</strong>), sélectionne l’offre <em>Affinity + Canva</em> et copie son code unique <code class="font-mono text-emerald-700 font-bold">BYEADOBE60</code>.',
+                c6TryBtn: "Tester ce scénario en direct dans le Switcher Engine ↑",
+
+                c7Tag: "Critère 7 • Contrainte & Enjeu Éthique",
+                c7Title: "Garde-fous techniques, économiques et éthiques",
+                c7ConstraintTitle: "Contrainte technique & économique",
+                c7ConstraintDesc: "Les preuves de résiliation ont des formats très hétérogènes (captures floues, PDF complexes) et l’exécution répétée de plusieurs agents IA peut alourdir les coûts d’API et la latence.",
+                c7ConstraintFix: "<strong>Mesures :</strong> mettre en cache les modèles d’extraction par marque connue, privilégier l’analyse texte rapide avant la vision multimodale, et proposer une saisie/validation manuelle assistée si le document est illisible.",
+                c7EthicsTitle: "Enjeu éthique (Vie privée & Loyauté commerciale)",
+                c7EthicsDesc: "Les reçus contiennent des données personnelles sensibles (nom, e-mail, identifiant client) et une remise exagérée ou cachant le tarif après promotion induirait l’utilisateur en erreur.",
+                c7EthicsFix: "<strong>Mesures :</strong> anonymisation systématique (suppression des PII) avant tout partage du signal aux marques, vérification des remises auprès du catalogue officiel via l’Agent Contrôleur, et affichage transparent du prix après la période promotionnelle.",
+
+                // How It Works, Deals, FAQ, Footer, Modals
+                howEyebrow: "Pourquoi les Marques Enchérissent sur Votre Résiliation",
+                howTitle: "La Seconde Où Vous Quittez Vaut de l'Or pour les Concurrents",
+                howSubtitle: "Les entreprises dépensent des milliards en publicités froides. BreakupDeal relie votre résiliation vérifiée aux concurrents prêts à payer votre changement.",
+                howStep1Title: "Résiliez & Capturez",
+                howStep1Desc: "Cliquez sur résilier pour votre salle de sport, outil SaaS ou forfait mobile. Prenez une capture d'écran ou copiez l'e-mail de confirmation.",
+                howStep2Title: "Enchère Instantanée",
+                howStep2Desc: "Notre IA anonymise vos données personnelles et alerte les concurrents directs vérifiés qu'un client qualifié est disponible immédiatement.",
+                howStep3Title: "Réclamez & Économisez",
+                howStep3Desc: "Comparez des offres privées « Welcome Switcher » — jusqu'à -60 %, mois offerts ou migration gratuite — introuvables sur les sites publics.",
+                dealsEyebrow: "Primes Switcher Actives",
+                dealsTitle: "Offres « Welcome Switcher » en Direct",
+                filterAll: "Toutes les offres",
+                filterSaas: "SaaS",
+                filterFitness: "Fitness",
+                filterTelecom: "Télécom",
+                filterCloud: "Cloud & Streaming",
+                faqEyebrow: "Questions & Confidentialité",
+                faqTitle: "Foire Aux Questions",
+                faq1Q: "Mes données personnelles ou bancaires sont-elles partagées avec les marques ?",
+                faq1A: "Jamais. Avant qu'un concurrent ne voie votre signal, notre système supprime automatiquement votre nom, e-mail, adresse et chiffres de paiement. Les marques voient uniquement la marque quittée, la formule et la date de résiliation.",
+                faq2Q: "Puis-je déposer une résiliation avant la fin de ma période de facturation ?",
+                faq2A: "Oui ! Le meilleur moment pour utiliser BreakupDeal est juste après avoir cliqué sur « Résilier » et reçu l'écran ou l'e-mail de confirmation, même s'il vous reste plusieurs semaines d'abonnement.",
+                faq3Q: "Pourquoi les concurrents offrent-ils de plus grosses remises ici que sur leur site ?",
+                faq3A: "Si un éditeur logiciel ou une salle affiche « -60 % » sur sa page d'accueil, ses clients actuels réclameront la même réduction. Sur BreakupDeal, les offres sont réservées en privé aux clients vérifiés quittant un concurrent.",
+                footerTagline: "• Transformez chaque résiliation en victoire.",
+                footerLink1: "Déposer une Preuve",
+                footerLink2: "L'Idée & Conception IA",
+                footerLink3: "Offres Switcher",
+                mobileDemoBtn: "Démo 1-Clic",
+                mobileUploadBtn: "Déposer ma Résiliation",
+                modalClaimBadge: "Offre VIP Switcher Débloquée",
+                modalCodeLabel: "Votre Code Privé à Usage Unique",
+                btnCopy: "Copier",
+                modalRedeemBtn: "Activer l'Offre Switcher Maintenant →",
+                b2bBadge: "Portail Marques Challengers",
+                b2bTitle: "Captez les Clients Qui Quittent Vos Concurrents",
+                b2bSubtitle: "Payez uniquement lorsqu'un ex-client vérifié d'un concurrent active votre offre privée « Welcome Switcher ».",
+                b2bSliderLabel: "Résiliations concurrentes ciblées / mois",
+                b2bEstCust: "Nouveaux Clients Est.",
+                b2bCacSave: "Économie CAC vs Pubs",
+                b2bField1: "Nom de Votre Marque",
+                b2bField2: "Concurrent(s) Direct(s) à Cibler",
+                b2bField3: "Votre Offre Privée Switcher",
+                b2bField4: "E-mail Professionnel",
+                b2bSubmitBtn: "Activer la Campagne Switcher",
+
+                // Dynamic JS Toasts & Scan Texts
+                toastCopiedEmail: '« deals@breakupdeal.com » copié — transférez votre e-mail de résiliation à tout moment !',
+                toastAttached: 'Fichier « {name} » joint pour vérification IA',
+                toastMissingProof: 'Veuillez importer un reçu, coller un texte ou cliquer sur « Remplir un Reçu de Résiliation Exemple ».',
+                scanTitle1: "Agent 1 : Anonymisation des données de {brand}...",
+                scanSub1: "Suppression des PII et création d'un signal anonyme.",
+                scanTitle2: "Agent 2 + RAG & Agent 3 : Matching & Contrôle des offres...",
+                scanSub2: "Consultation du catalogue partenaire et vérification des remises.",
+                toastUnlocked: "3 offres concurrentes vérifiées ont été débloquées !",
+                toastLoadedBrand: "{brand} chargé — importez un reçu ou cliquez sur l'exemple !",
+                toastCopiedCode: 'Code promo « {code} » copié dans le presse-papiers !',
+                toastRedirect: "Redirection vers la page partenaire avec votre code appliqué !",
+                toastBrandSuccess: "Demande partenaire reçue ! Notre équipe activera vos règles sous 24 h."
+            }
+        };
+
+        let currentLang = 'en';
+
+        function t(key, vars = {}) {
+            let str = (TRANSLATIONS[currentLang] && TRANSLATIONS[currentLang][key]) || TRANSLATIONS.en[key] || key;
+            Object.keys(vars).forEach(k => {
+                str = str.replace(`{${k}}`, vars[k]);
+            });
+            return str;
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            document.documentElement.lang = lang;
+
+            const btnEn = document.getElementById('lang-btn-en');
+            const btnFr = document.getElementById('lang-btn-fr');
+            if (btnEn && btnFr) {
+                if (lang === 'en') {
+                    btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-slate-900 shadow-sm';
+                    btnFr.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-900';
+                } else {
+                    btnFr.className = 'px-2.5 py-1.5 rounded-lg text-xs font-extrabold transition bg-white text-slate-900 shadow-sm';
+                    btnEn.className = 'px-2.5 py-1.5 rounded-lg text-xs font-bold transition text-slate-500 hover:text-slate-900';
+                }
+            }
+
+            // Translate text / HTML elements
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key] !== undefined) {
+                    el.innerHTML = TRANSLATIONS[lang][key];
+                }
+            });
+
+            // Translate placeholders
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key] !== undefined) {
+                    el.placeholder = TRANSLATIONS[lang][key];
+                }
+            });
+
+            // Re-render dynamic grids
+            renderEngineBrands(currentCategory, selectedBrandObj ? selectedBrandObj.id : null);
+            const activeShowcaseBtn = document.querySelector('.showcase-tab.bg-emerald-600');
+            const activeFilter = activeShowcaseBtn ? activeShowcaseBtn.dataset.filter : 'all';
+            renderShowcaseGrid(activeFilter);
+
+            if (!document.getElementById('engine-results-view').classList.contains('hidden')) {
+                renderRivalResults();
+            }
+            updateB2BCalc();
+            lucide.createIcons();
+        }
+
+        // --- BRAND & RIVAL OFFERS DATABASE ---
+        const BRAND_DATABASE = {
+            saas: [
+                {
+                    id: 'adobe',
+                    name: 'Adobe Creative Cloud',
+                    monthlyPrice: 59.99,
+                    sampleEmail: "Confirmation: Your Adobe Creative Cloud All Apps subscription ($59.99/mo) has been canceled. Access ends on the final day of your billing period.",
+                    rivals: [
+                        { brand: 'Affinity Studio + Canva Pro', badge: 'Best Value', discount: '60% OFF for 12 Mos', perk: '1-Click PSD/AI File Import + 1TB Cloud', annualSave: 432, code: 'BYEADOBE60', expires: '14:52' },
+                        { brand: 'Figma Organization', badge: 'Most Popular', discount: '3 Months 100% FREE', perk: 'Free Team Migration Concierge', annualSave: 360, code: 'FIGMASWITCH3', expires: '23:10' },
+                        { brand: 'DaVinci Resolve Studio', badge: 'Lifetime Deal', discount: '$120 Instant Buyout', perk: 'One-time license, zero monthly fees ever', annualSave: 540, code: 'NOMORESUBS', expires: '19:45' }
+                    ]
+                },
+                {
+                    id: 'hubspot',
+                    name: 'HubSpot Marketing Pro',
+                    monthlyPrice: 800,
+                    sampleEmail: "We're sorry to see you go. Your HubSpot Pro subscription ($800/mo) cancellation is confirmed for account #HS-8921.",
+                    rivals: [
+                        { brand: 'Pipedrive Power', badge: 'Top Bid', discount: '65% OFF for 6 Mos', perk: 'White-glove CRM data migration in 24h', annualSave: 3120, code: 'PIPE65VIP', expires: '11:30' },
+                        { brand: 'Close CRM', badge: 'Fast Setup', discount: '4 Months FREE', perk: 'Free SMS & Calling Credits ($500 value)', annualSave: 3200, code: 'CLOSESWITCH', expires: '18:20' },
+                        { brand: 'ActiveCampaign Plus', badge: 'Automation', discount: '50% OFF First Year', perk: 'Free custom workflow rebuild', annualSave: 4800, code: 'AC50STEAL', expires: '22:05' }
+                    ]
+                },
+                {
+                    id: 'notion',
+                    name: 'Notion Plus AI',
+                    monthlyPrice: 20,
+                    sampleEmail: "Your Notion Plus + AI workspace plan ($20/mo) has been canceled and downgraded to Free.",
+                    rivals: [
+                        { brand: 'ClickUp Business', badge: 'All-in-One', discount: '55% OFF + Free AI', perk: '1-click Notion workspace importer', annualSave: 132, code: 'CLICK55', expires: '15:40' },
+                        { brand: 'Coda Pro', badge: 'Doc Maker', discount: '6 Months FREE', perk: 'Unlimited Makers for your team', annualSave: 120, code: 'CODABREAKUP', expires: '20:15' },
+                        { brand: 'Obsidian Sync + Publish', badge: 'Privacy First', discount: '50% OFF Annual', perk: 'Local-first markdown vault', annualSave: 96, code: 'OBSIDIAN50', expires: '17:00' }
+                    ]
+                },
+                {
+                    id: 'mailchimp',
+                    name: 'Mailchimp Standard',
+                    monthlyPrice: 135,
+                    sampleEmail: "Cancellation Confirmed: Your Mailchimp Standard audience plan ($135/mo) will not renew next month.",
+                    rivals: [
+                        { brand: 'Beehiiv Scale', badge: 'Creator Favorite', discount: '50% OFF for 6 Mos', perk: '0% newsletter monetization fees', annualSave: 405, code: 'HIVE50', expires: '12:18' },
+                        { brand: 'ConvertKit Pro', badge: 'Best Deliverability', discount: '3 Months FREE', perk: 'Free subscriber & sequence migration', annualSave: 405, code: 'CKSWITCH3', expires: '16:50' },
+                        { brand: 'Brevo Business', badge: 'Unlimited Contacts', discount: '60% OFF 6 Mos', perk: 'Includes WhatsApp & SMS campaigns', annualSave: 486, code: 'BREVO60', expires: '21:33' }
+                    ]
+                }
+            ],
+            fitness: [
+                {
+                    id: 'planet',
+                    name: 'Planet Fitness Black Card',
+                    monthlyPrice: 24.99,
+                    sampleEmail: "Membership Cancellation Receipt: Your Planet Fitness Black Card membership (#PF-4410) has been terminated.",
+                    rivals: [
+                        { brand: 'Crunch Fitness Peak', badge: 'Top Local Bid', discount: '3 Months FREE + $0 Fee', perk: 'Includes HIIT classes, sauna & guest pass', annualSave: 135, code: 'CRUNCH3FREE', expires: '13:45' },
+                        { brand: 'LA Fitness Premier', badge: 'Multi-Club', discount: '50% OFF for 6 Mos', perk: 'Pool, basketball courts & 2 PT sessions', annualSave: 165, code: 'LASWITCH50', expires: '19:10' },
+                        { brand: 'ClassPass Credits', badge: 'Flexible', discount: '80 Bonus Credits Free', perk: 'Try 15+ boutique studios & gyms', annualSave: 150, code: 'CPBREAKUP', expires: '23:55' }
+                    ]
+                },
+                {
+                    id: 'equinox',
+                    name: 'Equinox All-Access',
+                    monthlyPrice: 260,
+                    sampleEmail: "We confirm receipt of your Equinox All-Access membership cancellation request effective end of month.",
+                    rivals: [
+                        { brand: 'Life Time Athletic', badge: 'VIP Buyout', discount: '$300 Club Credit + 1 Mo Free', perk: 'Spa, recovery lounge & rooftop pool', annualSave: 560, code: 'LIFETIMEVIP', expires: '10:20' },
+                        { brand: 'Barry’s + SoulCycle', badge: 'Studio Bundle', discount: '40% OFF 10-Pack Bundle', perk: 'Priority booking + free shake bar credit', annualSave: 480, code: 'SWEAT40', expires: '18:05' },
+                        { brand: 'Eight Sleep + Whoop', badge: 'Home Recovery', discount: '$350 Off Pod + 6 Mos Free', perk: 'Upgrade your home recovery setup', annualSave: 520, code: 'RECOVER350', expires: '22:40' }
+                    ]
+                },
+                {
+                    id: 'peloton',
+                    name: 'Peloton All-Access',
+                    monthlyPrice: 44,
+                    sampleEmail: "Your Peloton All-Access Membership ($44/mo) has been canceled. You will lose access to live classes.",
+                    rivals: [
+                        { brand: 'iFIT Pro Membership', badge: 'Best Match', discount: '6 Months FREE', perk: 'Works on any bike, treadmill, or tablet', annualSave: 264, code: 'IFIT6FREE', expires: '14:12' },
+                        { brand: 'Apple Fitness+ Annual', badge: 'Budget Saver', discount: '4 Months FREE', perk: 'Share with up to 5 family members', annualSave: 390, code: 'FITPLUS4', expires: '19:30' },
+                        { brand: 'Zwift Ride Unlimited', badge: 'Gamified', discount: '50% OFF First 6 Mos', perk: 'Live global races & group rides', annualSave: 132, code: 'ZWIFT50', expires: '21:15' }
+                    ]
+                },
+                {
+                    id: 'orangetheory',
+                    name: 'Orangetheory Premier',
+                    monthlyPrice: 179,
+                    sampleEmail: "Orangetheory Fitness: Your Premier Unlimited membership cancellation is confirmed.",
+                    rivals: [
+                        { brand: 'F45 Training Unlimited', badge: 'Top Bid', discount: '50% OFF First 3 Mos', perk: 'Free LionHeart heart-rate monitor', annualSave: 270, code: 'F45STEAL50', expires: '11:50' },
+                        { brand: 'Barry’s Bootcamp', badge: 'High Intensity', discount: 'Buy 5 Classes, Get 5 Free', perk: 'Valid across all city studios', annualSave: 190, code: 'BARRYS5X5', expires: '16:25' },
+                        { brand: 'Pure Barre / Solidcore', badge: 'Core & Tone', discount: 'First Month $49 Unlimited', perk: 'Save $150 on unlimited intro', annualSave: 150, code: 'CORE49', expires: '20:45' }
+                    ]
+                }
+            ],
+            telecom: [
+                {
+                    id: 'verizon',
+                    name: 'Verizon Unlimited Plus',
+                    monthlyPrice: 80,
+                    sampleEmail: "Verizon Wireless: Your number port-out / line cancellation request has been processed.",
+                    rivals: [
+                        { brand: 'Mint Mobile Unlimited', badge: 'Biggest Savings', discount: '50% OFF 12 Mos ($15/mo)', perk: 'Free eSIM instant activation + keep number', annualSave: 780, code: 'MINT15VIP', expires: '15:00' },
+                        { brand: 'T-Mobile Go5G Plus', badge: 'Contract Buyout', discount: '$200 Prepaid Card + 3rd Line Free', perk: 'Includes Netflix & Apple TV+ on us', annualSave: 440, code: 'TMO200SWITCH', expires: '18:40' },
+                        { brand: 'Visible+ by Verizon', badge: 'Same Towers', discount: '$20/mo Locked for 24 Mos', perk: 'Unlimited 5G Ultra Wideband + Smartwatch', annualSave: 720, code: 'VISIBLE20', expires: '23:12' }
+                    ]
+                },
+                {
+                    id: 'att',
+                    name: 'AT&T Fiber / Wireless',
+                    monthlyPrice: 85,
+                    sampleEmail: "AT&T Account Notice: Cancellation of your service plan is confirmed.",
+                    rivals: [
+                        { brand: 'Google Fi Simply Unlimited', badge: 'Travel Ready', discount: '50% OFF for 6 Mos', perk: 'Free international data in 200+ destinations', annualSave: 255, code: 'FISTEAL50', expires: '12:35' },
+                        { brand: 'US Mobile Warp 5G', badge: 'Custom Plan', discount: '3 Months FREE Unlimited', perk: 'Switch between networks anytime', annualSave: 255, code: 'USM3FREE', expires: '17:50' },
+                        { brand: 'T-Mobile 5G Home Internet', badge: 'No Contracts', discount: '$35/mo + $150 MasterCard', perk: '15-minute self-setup, price lock guarantee', annualSave: 600, code: 'TMOHOME150', expires: '21:10' }
+                    ]
+                },
+                {
+                    id: 'comcast',
+                    name: 'Xfinity Gigabit Internet',
+                    monthlyPrice: 110,
+                    sampleEmail: "Xfinity Confirmation: Your residential internet service disconnection has been scheduled.",
+                    rivals: [
+                        { brand: 'Sonic Fiber 10Gbps', badge: 'Speed King', discount: '3 Months FREE + Free Wi-Fi 6E', perk: '10x faster symmetrical upload & no data caps', annualSave: 330, code: 'SONIC10G', expires: '14:22' },
+                        { brand: 'Verizon 5G Home Plus', badge: 'Price Lock', discount: '$35/mo + Free Nintendo Switch', perk: '5-year price guarantee, zero equipment fees', annualSave: 900, code: 'VZHOMEVIP', expires: '19:05' },
+                        { brand: 'Starlink Residential', badge: 'Anywhere', discount: '$150 Hardware Credit', perk: 'High-speed low-latency satellite internet', annualSave: 150, code: 'STARSWITCH', expires: '22:30' }
+                    ]
+                },
+                {
+                    id: 'tmobile',
+                    name: 'T-Mobile Magenta Max',
+                    monthlyPrice: 85,
+                    sampleEmail: "T-Mobile: We have confirmed the cancellation of your wireless line.",
+                    rivals: [
+                        { brand: 'Visible+ Unlimited', badge: 'Top Bid', discount: '55% OFF First Year', perk: 'Unlimited hotspot + global calling', annualSave: 560, code: 'VIS55', expires: '13:15' },
+                        { brand: 'Mint Mobile 12-Mo Plan', badge: 'Ultra Low Cost', discount: '$15/mo Unlimited Data', perk: 'Free international roaming credits', annualSave: 840, code: 'MINTBREAKUP', expires: '16:40' },
+                        { brand: 'Google Fi Unlimited Plus', badge: 'Multi-Device', discount: '$200 Bill Credit', perk: 'Free data-only SIMs for tablets/laptops', annualSave: 200, code: 'FI200CRED', expires: '20:55' }
+                    ]
+                }
+            ],
+            cloud: [
+                {
+                    id: 'dropbox',
+                    name: 'Dropbox Plus 2TB',
+                    monthlyPrice: 11.99,
+                    sampleEmail: "Your Dropbox Plus 2TB subscription ($11.99/mo) has been canceled.",
+                    rivals: [
+                        { brand: 'pCloud 2TB Lifetime', badge: 'No Monthly Fees', discount: '65% OFF One-Time Plan', perk: 'Pay once, own 2TB cloud storage for 99 years', annualSave: 144, code: 'PCLOUD65', expires: '14:05' },
+                        { brand: 'Proton Drive 3TB', badge: 'Zero-Knowledge', discount: '50% OFF 12 Mos', perk: 'End-to-end encrypted Swiss privacy + VPN', annualSave: 72, code: 'PROTON50', expires: '18:30' },
+                        { brand: 'Sync.com Pro Teams', badge: 'HIPAA/GDPR', discount: '6 Months FREE', perk: 'Unlimited file versioning & instant migration', annualSave: 72, code: 'SYNC6FREE', expires: '22:10' }
+                    ]
+                },
+                {
+                    id: 'netflix',
+                    name: 'Netflix Premium 4K',
+                    monthlyPrice: 22.99,
+                    sampleEmail: "Netflix Membership Canceled: Your Premium 4K streaming plan will end on your next billing date.",
+                    rivals: [
+                        { brand: 'Apple One Premier Bundle', badge: 'All-in-One', discount: '3 Months FREE', perk: 'Apple TV+, Music, Arcade + 2TB iCloud', annualSave: 95, code: 'APPLEONE3', expires: '11:45' },
+                        { brand: 'Hulu + Disney+ + Max', badge: 'Triple Bundle', discount: '50% OFF for 6 Mos', perk: 'Ad-free 4K entertainment bundle', annualSave: 90, code: 'TRIPLE50', expires: '16:20' },
+                        { brand: 'MUBI + Criterion Channel', badge: 'Cinephile Pick', discount: '4 Months for $1/mo', perk: 'Curated award-winning cinema', annualSave: 88, code: 'CINEMA4', expires: '21:00' }
+                    ]
+                },
+                {
+                    id: 'spotify',
+                    name: 'Spotify Duo / Family',
+                    monthlyPrice: 16.99,
+                    sampleEmail: "You have canceled your Spotify Premium subscription. Your account will revert to Spotify Free.",
+                    rivals: [
+                        { brand: 'Tidal HiFi Plus Family', badge: 'Lossless Audio', discount: '4 Months FREE + Playlist Sync', perk: '1-click transfer of all your Spotify playlists', annualSave: 68, code: 'TIDAL4FREE', expires: '13:30' },
+                        { brand: 'Apple Music Family', badge: 'Spatial Audio', discount: '3 Months FREE', perk: 'Includes Apple Music Classical + lossless', annualSave: 51, code: 'AMUSIC3', expires: '17:45' },
+                        { brand: 'YouTube Premium Family', badge: 'Ad-Free Video', discount: '50% OFF 3 Mos', perk: 'Includes YouTube Music + ad-free YouTube', annualSave: 35, code: 'YTPREM50', expires: '23:20' }
+                    ]
+                },
+                {
+                    id: 'chatgpt',
+                    name: 'ChatGPT Plus',
+                    monthlyPrice: 20,
+                    sampleEmail: "OpenAI Receipt: Your ChatGPT Plus subscription ($20/mo) has been canceled.",
+                    rivals: [
+                        { brand: 'Claude Pro (Anthropic)', badge: 'Writer Favorite', discount: '50% OFF First 3 Mos', perk: 'Massive 200K context window + Projects', annualSave: 30, code: 'CLAUDE50', expires: '12:10' },
+                        { brand: 'Perplexity Pro', badge: 'Live Search AI', discount: '4 Months FREE', perk: 'Switch between GPT-4o, Claude 3.5 & Sonar', annualSave: 80, code: 'PPLX4FREE', expires: '15:55' },
+                        { brand: 'Poe Multi-Model Pro', badge: 'Every AI in 1', discount: '40% OFF Annual', perk: 'Access Claude, GPT, Gemini & Flux in one app', annualSave: 96, code: 'POE40VIP', expires: '19:40' }
+                    ]
+                }
+            ]
+        };
+
+        const SHOWCASE_DEALS = [
+            { cat: 'saas', exBrand: 'Adobe Creative Cloud', newBrand: 'Affinity Studio + Canva', deal: '60% OFF for 12 Months + Free PSD Migration', save: '$432/yr', claims: '1,420 switchers', brandId: 'adobe' },
+            { cat: 'fitness', exBrand: 'Planet Fitness', newBrand: 'Crunch Fitness Peak', deal: '3 Months FREE + $0 Enrollment Fee', save: '$135/yr', claims: '2,180 switchers', brandId: 'planet' },
+            { cat: 'telecom', exBrand: 'Verizon Wireless', newBrand: 'Mint Mobile Unlimited', deal: '50% OFF 12 Mos ($15/mo Locked)', save: '$780/yr', claims: '3,890 switchers', brandId: 'verizon' },
+            { cat: 'saas', exBrand: 'HubSpot Pro', newBrand: 'Pipedrive Power', deal: '65% OFF 6 Mos + 24h White-Glove Migration', save: '$3,120/yr', claims: '410 switchers', brandId: 'hubspot' },
+            { cat: 'cloud', exBrand: 'Dropbox Plus 2TB', newBrand: 'pCloud 2TB Lifetime', deal: '65% OFF Lifetime Plan (Pay Once, Own Forever)', save: '$144/yr', claims: '960 switchers', brandId: 'dropbox' },
+            { cat: 'cloud', exBrand: 'Spotify Premium', newBrand: 'Tidal HiFi Plus', deal: '4 Months FREE + 1-Click Playlist Transfer', save: '$68/yr', claims: '1,750 switchers', brandId: 'spotify' }
+        ];
+
+        // --- STATE ---
+        let currentCategory = 'saas';
+        let selectedBrandObj = BRAND_DATABASE.saas[0];
+        let uploadedFileName = '';
+
+        // --- TOAST NOTIFICATIONS ---
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+
+            const toast = document.createElement('div');
+            const isError = type === 'error';
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl border shadow-xl backdrop-blur-xl text-xs sm:text-sm font-semibold transition-all duration-300 transform translate-y-2 opacity-0 ${
+                isError
+                    ? 'bg-rose-50/95 border-rose-300 text-rose-800'
+                    : 'bg-white/95 border-emerald-300 text-slate-900'
+            }`;
+
+            toast.innerHTML = `
+                <i data-lucide="${isError ? 'alert-circle' : 'check-circle-2'}" class="w-4 h-4 shrink-0 ${isError ? 'text-rose-600' : 'text-emerald-600'}"></i>
+                <span class="leading-snug">${message}</span>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => {
+                    if (toast.parentNode) toast.parentNode.removeChild(toast);
+                }, 300);
+            }, 3600);
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            renderEngineBrands('saas');
+            renderShowcaseGrid('all');
+            setupDragAndDrop();
+            setupScrollReveals();
+        });
+
+        function setupScrollReveals() {
+            const items = document.querySelectorAll('.reveal-item');
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+
+            items.forEach(el => observer.observe(el));
+        }
+
+        // --- SWITCHER ENGINE LOGIC ---
+        function selectEngineCategory(cat) {
+            currentCategory = cat;
+            const customInput = document.getElementById('custom-brand-input');
+            if (customInput) customInput.value = '';
+
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === cat) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200/70 border border-slate-200 transition';
+                }
+            });
+            renderEngineBrands(cat);
+        }
+
+        function renderEngineBrands(cat, activeId = null) {
+            const grid = document.getElementById('engine-brand-grid');
+            const brands = BRAND_DATABASE[cat];
+            const targetId = activeId || brands[0].id;
+            selectedBrandObj = brands.find(b => b.id === targetId) || brands[0];
+
+            grid.innerHTML = brands.map(b => {
+                const isSelected = b.id === selectedBrandObj.id;
+                return `
+                    <button type="button" onclick="selectBrand('${cat}', '${b.id}')" id="brand-card-${b.id}"
+                        class="brand-select-card text-left p-3.5 rounded-2xl border transition flex flex-col justify-between min-w-0 ${isSelected ? 'bg-rose-50 border-rose-400 text-slate-900 shadow-sm' : 'bg-white border-slate-200 text-slate-700 hover:border-slate-300'}">
+                        <div class="text-[11px] font-bold leading-tight ${isSelected ? 'text-rose-600' : 'text-slate-400'}">${t('cancelingBadge')}</div>
+                        <div class="font-bold text-xs sm:text-sm leading-snug mt-1 break-words">${b.name}</div>
+                        <div class="text-[11px] text-slate-500 mt-1.5">~$${b.monthlyPrice}/mo</div>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectBrand(cat, brandId) {
+            const customInput = document.getElementById('custom-brand-input');
+            if (customInput) customInput.value = '';
+            renderEngineBrands(cat, brandId);
+        }
+
+        function handleCustomBrandInput(val) {
+            const trimmed = val.trim();
+            if (!trimmed) {
+                renderEngineBrands(currentCategory);
+                return;
+            }
+
+            document.querySelectorAll('.brand-select-card').forEach(card => {
+                card.className = 'brand-select-card text-left p-3.5 rounded-2xl border transition bg-white border-slate-200 text-slate-700 hover:border-slate-300';
+                card.querySelector('div').className = 'text-[11px] font-bold text-slate-400';
+            });
+
+            const cleanId = trimmed.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 10) || 'custom';
+            selectedBrandObj = {
+                id: cleanId,
+                name: trimmed,
+                monthlyPrice: 39.99,
+                sampleEmail: `Cancellation Confirmed: Your ${trimmed} subscription has been canceled and will not renew.`,
+                rivals: [
+                    { brand: `Top ${trimmed} Alternative #1`, badge: 'Best Buyout', discount: '60% OFF for 6 Months', perk: 'Free 1-click setup & priority support', annualSave: 280, code: `${cleanId.toUpperCase()}60`, expires: '14:30' },
+                    { brand: `Verified Rival #2`, badge: 'Most Popular', discount: '3 Months 100% FREE', perk: 'Zero contracts + free migration concierge', annualSave: 210, code: `SWITCH3FREE`, expires: '19:15' },
+                    { brand: `Challenger Pro Bundle`, badge: 'Price Lock', discount: '50% OFF Annual Plan', perk: 'Rate locked for 24 months', annualSave: 240, code: `BREAKUP50`, expires: '23:00' }
+                ]
+            };
+        }
+
+        function copyForwardEmail() {
+            const emailText = 'deals@breakupdeal.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(t('toastCopiedEmail'));
+        }
+
+        function setupDragAndDrop() {
+            const dropZone = document.getElementById('drop-zone');
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(evtName => {
+                dropZone.addEventListener(evtName, e => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
+            });
+            dropZone.addEventListener('dragover', () => dropZone.classList.add('border-emerald-500', 'bg-emerald-50/60'));
+            dropZone.addEventListener('dragleave', () => dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/60'));
+            dropZone.addEventListener('drop', e => {
+                dropZone.classList.remove('border-emerald-500', 'bg-emerald-50/60');
+                const files = e.dataTransfer.files;
+                if (files && files.length > 0) {
+                    setUploadedFile(files[0].name);
+                }
+            });
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                setUploadedFile(file.name);
+            }
+        }
+
+        function setUploadedFile(name) {
+            uploadedFileName = name;
+            document.getElementById('uploaded-filename').textContent = name;
+            document.getElementById('upload-placeholder').classList.add('hidden');
+            document.getElementById('upload-success-preview').classList.remove('hidden');
+            updateStepIndicator(2);
+            showToast(t('toastAttached', { name }));
+        }
+
+        function clearUpload(e) {
+            e.stopPropagation();
+            uploadedFileName = '';
+            document.getElementById('file-input').value = '';
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('upload-success-preview').classList.add('hidden');
+        }
+
+        function loadSampleReceipt() {
+            const snippetBox = document.getElementById('email-snippet');
+            snippetBox.value = selectedBrandObj.sampleEmail;
+            setUploadedFile(`${selectedBrandObj.id}_cancellation_confirmation.pdf`);
+        }
+
+        function triggerQuickDemo() {
+            const engineEl = document.getElementById('switcher-engine');
+            engineEl.scrollIntoView({ behavior: 'smooth' });
+            resetEngine();
+            selectEngineCategory('saas');
+            selectBrand('saas', 'adobe');
+            loadSampleReceipt();
+            setTimeout(() => {
+                runVerificationScan();
+            }, 600);
+        }
+
+        function updateStepIndicator(stepNum) {
+            for (let i = 1; i <= 3; i++) {
+                const el = document.getElementById(`step-ind-${i}`);
+                const circle = el.querySelector('div');
+                const label = el.querySelector('span');
+                if (i <= stepNum) {
+                    el.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-emerald-50/80 text-emerald-700';
+                    circle.className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-emerald-600 text-white font-extrabold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                    label.className = 'text-xs sm:text-sm font-bold leading-snug';
+                } else {
+                    el.className = 'flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 text-slate-500';
+                    circle.className = 'w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-white border border-slate-200 font-bold text-xs sm:text-sm flex items-center justify-center shrink-0';
+                    label.className = 'text-xs sm:text-sm font-semibold leading-snug';
+                }
+            }
+        }
+
+        function runVerificationScan() {
+            const snippetVal = document.getElementById('email-snippet').value.trim();
+            if (!uploadedFileName && !snippetVal) {
+                showToast(t('toastMissingProof'), 'error');
+                return;
+            }
+
+            document.getElementById('engine-input-view').classList.add('hidden');
+            document.getElementById('engine-scanning-view').classList.remove('hidden');
+            updateStepIndicator(2);
+
+            const bar = document.getElementById('scan-progress-bar');
+            const title = document.getElementById('scan-status-title');
+            const sub = document.getElementById('scan-status-sub');
+
+            bar.style.width = '30%';
+            title.textContent = t('scanTitle1', { brand: selectedBrandObj.name });
+            sub.textContent = t('scanSub1');
+
+            setTimeout(() => {
+                bar.style.width = '72%';
+                title.textContent = t('scanTitle2');
+                sub.textContent = t('scanSub2');
+            }, 850);
+
+            setTimeout(() => {
+                bar.style.width = '100%';
+            }, 1500);
+
+            setTimeout(() => {
+                document.getElementById('engine-scanning-view').classList.add('hidden');
+                renderRivalResults();
+                document.getElementById('engine-results-view').classList.remove('hidden');
+                updateStepIndicator(3);
+                showToast(t('toastUnlocked'));
+            }, 1950);
+        }
+
+        function renderRivalResults() {
+            document.getElementById('result-canceled-brand').textContent = selectedBrandObj.name;
+            const container = document.getElementById('rival-offers-container');
+
+            container.innerHTML = selectedBrandObj.rivals.map((offer, idx) => `
+                <div style="animation-delay: ${idx * 110}ms;" class="animate-fade-up rounded-2xl p-5 flex flex-col justify-between relative overflow-hidden border ${idx === 0 ? 'bg-gradient-to-b from-emerald-50 to-white border-emerald-400 shadow-lg shadow-emerald-500/10' : 'bg-white border-slate-200 shadow-sm'}">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-extrabold uppercase tracking-wider ${idx === 0 ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-700'}">
+                                ${offer.badge}
+                            </span>
+                            <span class="text-xs font-extrabold text-emerald-700">${t('savePerYr')} $${offer.annualSave}/yr</span>
+                        </div>
+
+                        <h4 class="font-display font-extrabold text-lg text-slate-900 mb-1">${offer.brand}</h4>
+                        <div class="text-sm font-bold text-emerald-700 mb-2">${offer.discount}</div>
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4">
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 inline text-emerald-600 mr-1"></i>
+                            ${offer.perk}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200/80">
+                        <div class="flex items-center justify-between text-[11px] text-slate-500 mb-3">
+                            <span>${t('expiresInHrs')}</span>
+                            <span class="font-mono font-bold text-rose-600">${offer.expires} hrs</span>
+                        </div>
+                        <button type="button" onclick="openClaimModal('${offer.brand.replace(/'/g, "\\'")}', '${offer.discount} • ${offer.perk} ($${offer.annualSave}/yr saved)', '${offer.code}')"
+                            class="w-full py-3 rounded-xl font-bold text-xs sm:text-sm transition ${idx === 0 ? 'bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white shadow-md shadow-emerald-500/20' : 'bg-slate-900 hover:bg-slate-800 text-white'}">
+                            ${t('claimBribeBtn')}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function resetEngine() {
+            document.getElementById('engine-results-view').classList.add('hidden');
+            document.getElementById('engine-scanning-view').classList.add('hidden');
+            document.getElementById('engine-input-view').classList.remove('hidden');
+            document.getElementById('scan-progress-bar').style.width = '25%';
+            updateStepIndicator(1);
+        }
+
+        // --- SHOWCASE FILTER GRID ---
+        function renderShowcaseGrid(filter) {
+            const grid = document.getElementById('showcase-grid');
+            const filtered = filter === 'all' ? SHOWCASE_DEALS : SHOWCASE_DEALS.filter(d => d.cat === filter);
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <div style="animation-delay: ${idx * 70}ms;" class="animate-fade-up glass-card glass-card-hover rounded-3xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 text-xs font-bold">
+                                ${t('quittingLabel')} ${item.exBrand}?
+                            </span>
+                            <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">
+                                ${t('savePerYr')} ${item.save}
+                            </span>
+                        </div>
+
+                        <div class="text-xs text-slate-400 uppercase tracking-wider font-bold mb-1">${t('switchToLabel')}</div>
+                        <h3 class="font-display font-extrabold text-xl text-slate-900 mb-2">${item.newBrand}</h3>
+                        <p class="text-sm text-emerald-700 font-semibold mb-4">${item.deal}</p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-200/80 flex items-center justify-between">
+                        <span class="text-xs text-slate-500 font-medium flex items-center gap-1.5">
+                            <i data-lucide="users" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            ${item.claims}
+                        </span>
+                        <button type="button" onclick="preloadDealIntoEngine('${item.cat}', '${item.brandId}')" class="text-xs font-extrabold text-slate-900 hover:text-emerald-600 flex items-center gap-1 transition">
+                            ${t('unlockDealLink')} <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterShowcase(filter) {
+            document.querySelectorAll('.showcase-tab').forEach(btn => {
+                if (btn.dataset.filter === filter) {
+                    btn.className = 'showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-sm transition';
+                } else {
+                    btn.className = 'showcase-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 transition';
+                }
+            });
+            renderShowcaseGrid(filter);
+        }
+
+        function preloadDealIntoEngine(cat, brandId) {
+            resetEngine();
+            selectEngineCategory(cat);
+            selectBrand(cat, brandId);
+            document.getElementById('switcher-engine').scrollIntoView({ behavior: 'smooth' });
+            showToast(t('toastLoadedBrand', { brand: selectedBrandObj.name }));
+        }
+
+        // --- B2B ROI CALCULATOR ---
+        function updateB2BCalc() {
+            const val = parseInt(document.getElementById('b2b-slider').value, 10);
+            document.getElementById('b2b-leads-val').textContent = `${val} switchers/mo`;
+            const conversions = Math.round(val * 0.38);
+            document.getElementById('b2b-customers').textContent = `${conversions} / mo`;
+        }
+
+        // --- FAQ ACCORDION ---
+        function toggleFaq(btn) {
+            const content = btn.nextElementSibling;
+            const icon = btn.querySelector('svg, i');
+            if (content) content.classList.toggle('hidden');
+            if (icon) icon.classList.toggle('rotate-180');
+        }
+
+        // --- MODALS & CLIPBOARD ---
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden');
+            if (icon) {
+                icon.setAttribute('data-lucide', isHidden ? 'x' : 'menu');
+                lucide.createIcons();
+            }
+        }
+
+        function closeMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (menu && !menu.classList.contains('hidden')) {
+                menu.classList.add('hidden');
+                if (icon) {
+                    icon.setAttribute('data-lucide', 'menu');
+                    lucide.createIcons();
+                }
+            }
+        }
+
+        function openClaimModal(brandName, desc, code) {
+            document.getElementById('modal-brand-title').textContent = brandName;
+            document.getElementById('modal-offer-desc').textContent = desc;
+            document.getElementById('modal-promo-code').textContent = code;
+            const modal = document.getElementById('claim-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeClaimModal() {
+            const modal = document.getElementById('claim-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function copyPromoCode() {
+            const codeText = document.getElementById('modal-promo-code').textContent;
+            const tempInput = document.createElement('input');
+            tempInput.value = codeText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(t('toastCopiedCode', { code: codeText }));
+        }
+
+        function openBrandModal() {
+            const modal = document.getElementById('brand-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeBrandModal() {
+            const modal = document.getElementById('brand-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitBrandForm(e) {
+            e.preventDefault();
+            closeBrandModal();
+            showToast(t('toastBrandSuccess'));
+            e.target.reset();
+        }
+    </script>
+</body>
+</html>
